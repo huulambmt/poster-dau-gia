@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tạo Poster Bán Đấu Giá Tài Sản - VietinBank (v2)</title>
+  <title>Tạo Poster Bán Đấu Giá Tài Sản - VietinBank (v3)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -48,7 +48,7 @@
       z-index: 20;
     }
     .topbar-title h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
-    .topbar-title small { display: block; font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+    .topbar-title small { display: block; font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .top-select, .btn-export {
       border: none;
@@ -72,18 +72,18 @@
       align-items: start;
     }
 
-    /* Cột trái: Form nhập liệu chi tiết */
+    /* Cột trái: Form nhập liệu */
     .form-panel {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px;
       box-shadow: 0 4px 16px rgba(0, 63, 114, 0.06);
     }
     .import-box {
       border: 1.5px dashed var(--vtb-blue);
       background: var(--vtb-bg);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 11px;
       margin-bottom: 10px;
     }
@@ -94,7 +94,7 @@
       background: #E4F2FC;
       border-left: 3px solid var(--vtb-blue);
       padding: 7px 10px;
-      border-radius: 4px;
+      border-radius: 6px;
       margin-bottom: 12px;
     }
     .sec-title {
@@ -110,7 +110,7 @@
     input, textarea {
       width: 100%;
       border: 1px solid #B7CFE2;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 7px 9px;
       font-family: inherit;
       font-size: 12.5px;
@@ -119,7 +119,7 @@
     }
     textarea { min-height: 68px; resize: vertical; line-height: 1.42; }
 
-    /* Cột phải: Poster preview theo đúng mẫu ảnh */
+    /* Cột phải: Poster preview chuẩn nhận diện VietinBank */
     .preview-panel {
       display: flex;
       justify-content: center;
@@ -130,9 +130,11 @@
       width: 820px;
       background: #fff;
       border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 63, 114, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 63, 114, 0.14);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .poster.ratio-poster { width: 820px; min-height: 1160px; }
     .poster.ratio-standee-60x160 { width: 600px; min-height: 1600px; }
@@ -141,37 +143,38 @@
 
     .poster-top-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.15fr;
       background: #fff;
-      border-bottom: 3px solid var(--vtb-blue);
+      border-bottom: 4px solid var(--vtb-blue);
     }
     .strip-left {
-      padding: 10px 18px;
+      padding: 14px 22px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .strip-left img { height: 34px; width: auto; object-fit: contain; }
+    .strip-left img { height: 42px; width: auto; object-fit: contain; }
     .strip-right {
-      background: var(--vtb-blue);
+      background: linear-gradient(135deg, var(--vtb-navy), var(--vtb-blue));
       color: #fff;
-      padding: 10px 18px;
+      padding: 14px 22px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
       font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.3px;
+      font-size: 13.5px;
+      letter-spacing: 0.4px;
+      text-align: right;
     }
 
-    .poster-body { padding: 18px 24px 16px; flex: 1; }
+    .poster-body { padding: 20px 26px 18px; flex: 1; }
     .poster-main-title {
       text-align: center;
       color: var(--vtb-navy);
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
-      margin: 2px 0 14px;
-      letter-spacing: 0.4px;
+      margin: 2px 0 16px;
+      letter-spacing: 0.5px;
     }
 
     .p-sec-hdr {
@@ -181,66 +184,116 @@
       color: var(--vtb-blue);
       font-size: 14px;
       font-weight: 800;
-      margin: 12px 0 6px;
+      margin: 14px 0 8px;
       text-transform: uppercase;
     }
     .p-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       background: var(--vtb-blue);
       color: #fff;
       font-size: 12px;
       font-weight: 800;
     }
-    .price-line {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--vtb-navy);
-      margin-bottom: 8px;
-    }
-    .price-line span { color: var(--vtb-red); font-weight: 800; font-size: 15px; }
 
-    .land-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      margin-bottom: 8px;
+    /* Thẻ giá nổi bật chuẩn thương hiệu */
+    .price-card {
+      background: linear-gradient(90deg, #F3FAFF 0%, #FFFFFF 100%);
+      border: 1px solid #C6E0F3;
+      border-left: 5px solid var(--vtb-red);
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .land-table th, .land-table td {
-      border: 1px solid #9EC3DF;
-      padding: 6px 9px;
-      vertical-align: top;
-      text-align: left;
+    .price-card .branch-lbl { font-size: 13px; font-weight: 700; color: var(--vtb-navy); }
+    .price-card .price-val { font-size: 19px; font-weight: 800; color: var(--vtb-red); }
+
+    /* Mục 1: Khối Tổng diện tích & Loại đất bo góc nhẹ, cân đối (không bảng Excel thô) */
+    .land-summary-card {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 14px;
+      background: #F7FBFF;
+      border: 1px solid #C5DDF0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      align-items: stretch;
     }
-    .land-table th {
-      background: #E8F3FB;
-      color: var(--vtb-navy);
-      width: 118px;
+    .area-box {
+      background: #fff;
+      border: 1px solid #D2E5F4;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .area-box .area-kicker {
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--vtb-blue);
+      margin-bottom: 6px;
     }
-    .land-table pre {
+    .area-box .area-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--vtb-navy);
+      line-height: 1.2;
+    }
+    .land-type-box {
+      background: #fff;
+      border: 1px solid #D2E5F4;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .land-type-box .type-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--vtb-blue);
+      margin-bottom: 6px;
+    }
+    .land-type-box pre {
       margin: 0;
       font-family: inherit;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--ink);
       white-space: pre-wrap;
-      line-height: 1.45;
     }
 
     .p-text {
-      font-size: 12.5px;
-      line-height: 1.48;
+      font-size: 12.8px;
+      line-height: 1.52;
       margin: 0 0 6px;
       white-space: pre-wrap;
     }
     .two-col-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 20px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      gap: 8px 22px;
+      background: #FAFCFF;
+      border: 1px solid #DCEAF5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 12.8px;
+      line-height: 1.5;
     }
     .two-col-list pre { margin: 0; font-family: inherit; white-space: pre-wrap; }
 
@@ -249,7 +302,11 @@
       grid-template-columns: 1fr auto auto;
       gap: 14px;
       align-items: center;
-      margin-top: 6px;
+      background: #FAFCFF;
+      border: 1px solid #DCEAF5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 4px;
     }
     .qr-box { text-align: center; }
     .qr-box .qr-caption {
@@ -259,9 +316,10 @@
       margin-bottom: 4px;
     }
     .qr-frame {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 4px;
       background: #fff;
       display: flex;
@@ -278,27 +336,29 @@
     }
     .gallery-grid img {
       width: 100%;
-      height: 148px;
+      height: 150px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
 
     .poster-foot {
       background: var(--vtb-bg);
       color: var(--vtb-blue);
-      padding: 10px 24px;
+      padding: 12px 26px;
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
     }
     .flower-bar {
-      height: 10px;
+      height: 12px;
       background: linear-gradient(90deg, #0077B6 0%, #00B4D8 34%, #9B1D4A 68%, var(--vtb-red) 100%);
     }
 
     .poster.is-standee .poster-main-title { font-size: 28px; }
+    .poster.is-standee .land-summary-card { grid-template-columns: 1fr; }
+    .poster.is-standee .two-col-list { grid-template-columns: 1fr; }
     .poster.is-standee .contact-qr-grid { grid-template-columns: 1fr; }
     .poster.is-standee .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .poster.is-standee .gallery-grid img { height: 210px; }
@@ -352,22 +412,12 @@
         </div>
       </div>
 
-      <div class="sec-title">2. THÔNG SỐ THỬA ĐẤT</div>
-      <div class="row-2">
-        <div>
-          <label>Số thửa đất</label>
-          <input id="f_parcel" data-bind="p_parcel" value="1090 ; 88" />
-        </div>
-        <div>
-          <label>Tờ bản đồ</label>
-          <input id="f_sheet" data-bind="p_sheet" value="5 ; 02" />
-        </div>
-      </div>
+      <div class="sec-title">2. TỔNG DIỆN TÍCH &amp; LOẠI ĐẤT</div>
       <label>Tổng diện tích</label>
-      <input id="f_area" data-bind="p_area" value="2081,3 m²" />
+      <input id="f_area" data-bind="p_area" value="2.081,3 m²" />
       <label>Phân loại đất chi tiết (Mỗi loại 1 dòng)</label>
       <textarea id="f_landDetail" data-bind="p_landDetail">- Đất ở đô thị: 175 m²
-- Đất chuyên dùng SXKD: 1276 m²
+- Đất chuyên dùng SXKD: 1.276 m²
 - Đất trồng cây hàng năm: 630,3 m²</textarea>
 
       <div class="sec-title">3. ĐỊA CHỈ &amp; TÀI SẢN TRÊN ĐẤT</div>
@@ -427,29 +477,22 @@ Vị trí bản đồ &amp; Hồ sơ pháp lý số</textarea>
           <div class="poster-body">
             <h2 class="poster-main-title">THÔNG BÁO BÁN ĐẤU GIÁ TÀI SẢN</h2>
 
-            <div class="p-sec-hdr"><span class="p-badge">1</span> THÔNG TIN CHUNG VÀ GIÁ KHỞI ĐIỂM</div>
-            <div class="price-line">
-              <span id="p_branchShort">VietinBank Bình Thuận</span>: Giá bán <span id="p_price">4.339.027.000 đồng</span>
+            <div class="p-sec-hdr"><span class="p-badge">1</span> THÔNG TIN CHUNG, GIÁ KHỞI ĐIỂM &amp; DIỆN TÍCH</div>
+            <div class="price-card">
+              <div class="branch-lbl" id="p_branchShort">VietinBank Bình Thuận</div>
+              <div class="price-val">Giá bán: <span id="p_price">4.339.027.000 đồng</span></div>
             </div>
 
-            <table class="land-table">
-              <tr>
-                <th>Thửa đất</th>
-                <td id="p_parcel" style="width:110px">1090 ; 88</td>
-                <th style="width:140px">Phân loại đất chi tiết:</th>
-                <td rowspan="3"><pre id="p_landDetail"></pre></td>
-              </tr>
-              <tr>
-                <th>Tờ bản đồ</th>
-                <td id="p_sheet">5 ; 02</td>
-                <td style="background:#F7FBFF;color:var(--muted)">Theo GCN / Trích đo</td>
-              </tr>
-              <tr>
-                <th>Tổng diện tích</th>
-                <td id="p_area">2081,3 m²</td>
-                <td style="background:#F7FBFF;color:var(--muted)">Đơn vị: m²</td>
-              </tr>
-            </table>
+            <div class="land-summary-card">
+              <div class="area-box">
+                <div class="area-kicker">Tổng diện tích</div>
+                <div class="area-num" id="p_area">2.081,3 m²</div>
+              </div>
+              <div class="land-type-box">
+                <div class="type-kicker">Phân loại đất chi tiết</div>
+                <pre id="p_landDetail"></pre>
+              </div>
+            </div>
 
             <div class="p-sec-hdr"><span class="p-badge">2</span> ĐỊA CHỈ TÀI SẢN</div>
             <p class="p-text"><strong>Địa chỉ:</strong> <span id="p_address"></span></p>
@@ -509,7 +552,7 @@ Vị trí bản đồ &amp; Hồ sơ pháp lý số</textarea>
       const box = document.getElementById(containerId);
       box.innerHTML = '';
       if (!text.trim()) return;
-      new QRCode(box, { text: text.trim(), width: 72, height: 72, correctLevel: QRCode.CorrectLevel.M });
+      new QRCode(box, { text: text.trim(), width: 74, height: 74, correctLevel: QRCode.CorrectLevel.M });
     }
     function renderQRs() {
       makeQR('qr_map', document.getElementById('f_qrMap').value);
@@ -528,14 +571,10 @@ Vị trí bản đồ &amp; Hồ sơ pháp lý số</textarea>
       const text = raw.replace(/\r/g, '').replace(/[ \t]+/g, ' ');
       const priceMatch = text.match(/Giá khởi điểm[:\s]*([0-9.\s]+đồng)/i);
       const addrMatch = text.match(/(?:toạ lạc tại|tọa lạc tại|Địa chỉ[:\s]*)\s*([^\n]+(?:\n[^\n]+)?)/i);
-      const parcelMatch = text.match(/thửa đất số\s*([0-9,\s;]+)/i);
-      const sheetMatch = text.match(/tờ bản đồ số\s*([0-9,\s;]+)/i);
       const areaMatch = text.match(/diện tích\s*([0-9.,]+\s*m²)/i);
 
       if (priceMatch) document.getElementById('f_price').value = priceMatch[1].trim();
       if (addrMatch) document.getElementById('f_address').value = addrMatch[1].trim();
-      if (parcelMatch) document.getElementById('f_parcel').value = parcelMatch[1].trim();
-      if (sheetMatch) document.getElementById('f_sheet').value = sheetMatch[1].trim();
       if (areaMatch) document.getElementById('f_area').value = areaMatch[1].trim();
 
       syncBindings();
@@ -582,7 +621,7 @@ Vị trí bản đồ &amp; Hồ sơ pháp lý số</textarea>
       const poster = document.getElementById('poster');
       const scale = fmt === 'png-std' ? 1.5 : (fmt === 'pdf-fit' || fmt === 'pdf-a4' ? 2 : 2.5);
       const canvas = await html2canvas(poster, { scale, useCORS: true, backgroundColor: '#FFFFFF' });
-      const baseName = `vietinbank-${mode}-v2`;
+      const baseName = `vietinbank-${mode}-v3`;
 
       if (fmt === 'png-hi' || fmt === 'png-std') {
         const a = document.createElement('a');
