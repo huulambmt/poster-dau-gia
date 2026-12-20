@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Poster Đấu Giá Tài Sản - VietinBank</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --vtb-blue-dark: #005993;   /* RGB: 0, 89, 147 - Quy chuẩn NDTH VietinBank */
+            --vtb-red: #D71249;         /* RGB: 215, 18, 73 - Quy chuẩn NDTH VietinBank */
+            --vtb-blue-light: #7ED3F7;  /* RGB: 126, 211, 247 - Quy chuẩn NDTH VietinBank */
+            --bg-gray: #f0f4f8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: #1e293b;
+            padding-bottom: 40px;
+        }
+
+        /* Thanh tiêu đề ứng dụng */
+        .app-header {
+            background: linear-gradient(135deg, var(--vtb-blue-dark), #003d66);
+            color: white;
+            padding: 14px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .app-header h1 {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        .app-header p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 18px auto;
+            padding: 0 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Khối Form nhập liệu */
+        .form-card {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0, 89, 147, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+        .form-toolbar span {
+            font-size: 12px;
+            color: var(--vtb-blue-dark);
+            font-weight: 600;
+        }
+        .btn-clear {
+            background: white;
+            color: var(--vtb-red);
+            border: 1px solid var(--vtb-red);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .form-section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--vtb-blue-dark);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--vtb-blue-light);
+            padding-bottom: 5px;
+            margin: 16px 0 10px 0;
+        }
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13.5px;
+            transition: border-color 0.2s;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--vtb-blue-dark);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 68px;
+            line-height: 1.4;
+        }
+
+        .file-input-box {
+            border: 1.5px dashed var(--vtb-blue-dark);
+            background: #f0f9ff;
+            padding: 10px 6px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12.5px;
+            color: var(--vtb-blue-dark);
+            font-weight: 700;
+        }
+        .file-input-box input {
+            display: none;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--vtb-red), #b00d3b);
+            color: white;
+            box-shadow: 0 4px 12px rgba(215, 18, 73, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--vtb-blue-dark);
+            color: white;
+        }
+
+        /* Khung Xem Trước Poster */
+        .preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--vtb-blue-dark);
+            margin-bottom: 10px;
+            background: #e0f2fe;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* ================= THIẾT KẾ POSTER CHUẨN NDTH VIETINBANK ================= */
+        #poster-canvas {
+            width: 540px;
+            min-height: 960px;
+            background: linear-gradient(180deg, #b8e8fc 0%, #e6f6fe 16%, #ffffff 35%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #111827;
+        }
+
+        @media (max-width: 580px) {
+            .preview-scale-box {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+            #poster-canvas {
+                transform-origin: top center;
+            }
+        }
+
+        /* Header Poster */
+        .p-header {
+            padding: 15px 22px 10px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .p-logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+        .p-branch-info {
+            text-align: right;
+            color: var(--vtb-blue-dark);
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.35;
+            text-transform: uppercase;
+        }
+
+        /* Thanh phân cách thương hiệu */
+        .p-divider-bar {
+            height: 5px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--vtb-blue-dark) 0%, var(--vtb-blue-light) 55%, var(--vtb-red) 100%);
+        }
+
+        /* Tiêu đề chính */
+        .p-main-title {
+            text-align: center;
+            font-size: 21.5px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 13px 16px 9px 16px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        /* Nội dung chính */
+        .p-body {
+            padding: 0 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 9.5px;
+        }
+
+        .p-sec-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--vtb-blue-dark);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .p-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: var(--vtb-blue-dark);
+            color: white;
+            border-radius: 4px;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* Mục 1: Giá & Bảng thông số */
+        .p-price-line {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .p-price-highlight {
+            color: var(--vtb-red);
+            font-size: 15.5px;
+            font-weight: 800;
+        }
+
+        .p-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid var(--vtb-blue-dark);
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .p-table td {
+            border: 1px solid #7aa8c7;
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+        .p-table .lbl {
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+        }
+        .p-table .val {
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .p-land-types {
+            line-height: 1.45;
+            white-space: pre-line;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Text chung các mục */
+        .p-text {
+            font-size: 12.5px;
+            line-height: 1.42;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        /* Danh sách 2 cột cho công trình */
+        .p-grid-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .p-bullet-list {
+            font-size: 12.5px;
+            line-height: 1.42;
+            font-weight: 500;
+            color: #1e293b;
+            white-space: pre-line;
+        }
+
+        /* Mục 5: Liên hệ & 2 Mã QR */
+        .p-contact-qr-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+        }
+        .p-contact-left {
+            flex: 1;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+        .p-contact-phones {
+            font-weight: 800;
+            color: #0f172a;
+            white-space: pre-line;
+            margin: 3px 0;
+            font-size: 13px;
+        }
+        .p-qr-right {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .p-qr-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 84px;
+        }
+        .p-qr-caption {
+            font-size: 8.5px;
+            font-weight: 700;
+            color: var(--vtb-blue-dark);
+            text-align: center;
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+        .p-qr-box {
+            width: 78px;
+            height: 78px;
+            background: white;
+            padding: 4px;
+            border: 1.5px solid var(--vtb-blue-dark);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .p-qr-box img, .p-qr-box canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Mục 6: Hình ảnh thực tế */
+        .p-photos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 2px;
+        }
+        .p-photo-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .p-photo-frame {
+            width: 100%;
+            height: 130px;
+            border-radius: 6px;
+            border: 1.5px solid #94a3b8;
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 11px;
+        }
+        .p-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .p-photo-cap {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        /* Footer chuẩn NDTH VietinBank (Dải Hoa Nở + Hotline) */
+        .p-footer {
+            margin-top: 12px;
+        }
+        .p-footer-top {
+            background: #dff3fd;
+            padding: 6px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--vtb-blue-dark);
+        }
+        .p-flower-ribbon {
+            height: 14px;
+            width: 100%;
+            background: linear-gradient(90deg, 
+                #005993 0%, 
+                #0077be 22%, 
+                #7ED3F7 42%, 
+                #005993 58%, 
+                #9e1947 78%, 
+                #D71249 100%);
+        }
+
+        /* Modal hiển thị ảnh kết quả trên điện thoại */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 999;
+            padding: 16px;
+            overflow-y: auto;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin: 10px 0;
+        }
+        .modal-tip {
+            font-size: 12.5px;
+            color: #0f172a;
+            font-weight: 600;
+            background: #fef3c7;
+            padding: 8px;
+            border-radius: 6px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>TẠO POSTER BÁN ĐẤU GIÁ TÀI SẢN</h1>
+    <p>Chuẩn nhận diện thương hiệu VietinBank • Tự động tạo mã QR</p>
+</div>
+
+<div class="container">
+    <!-- CỘT TRÁI: FORM NHẬP THÔNG TIN -->
+    <div class="form-card">
+        <div class="form-toolbar">
+            <span>💡 Đang hiển thị dữ liệu mẫu để dễ hình dung</span>
+            <button class="btn-clear" onclick="clearForm()">🗑️ Xóa trắng nhập mới</button>
+        </div>
+
+        <div class="form-section-title">1. Đơn vị & Giá khởi điểm</div>
+        <div class="form-group">
+            <label>Tên Chi nhánh / Phòng Giao dịch</label>
+            <input type="text" id="in-branch" value="VIETINBANK - CHI NHÁNH BÌNH THUẬN" oninput="updatePoster()">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tên ngắn gọn cạnh giá</label>
+                <input type="text" id="in-branch-short" value="VietinBank Bình Thuận" oninput="updatePoster()">
+            </div>
+            <div class="form-group">
+                <label>Giá bán / Giá khởi điểm</label>
+                <input type="text" id="in-price" value="4.339.027.000 đồng" oninput="updatePoster()">
+            </div>
+        </div>
+
+        <div class="form-section-title">2. Thông số thửa đất</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Số thửa đất</label>
+                <input type="text" id="in-thua" value="1090 ; 88" oninput="updatePoster()">
+            </div>
+            <div class="form-group">
+                <label>Tờ bản đồ</label>
+                <input type="text" id="in-to" value="5 ; 02" oninput="updatePoster()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Tổng diện tích</label>
+            <input type="text" id="in-area" value="2081,3 m²" oninput="updatePoster()">
+        </div>
+        <div class="form-group">
+            <label>Phân loại đất chi tiết (Mỗi loại 1 dòng)</label>
+            <textarea id="in-land-detail" oninput="updatePoster()">- Đất ở đô thị: 175 m²
+- Đất chuyên dùng SXKD: 1276 m²
+- Đất trồng cây hàng năm: 630,3 m²</textarea>
+        </div>
+
+        <div class="form-section-title">3. Địa chỉ & Tài sản trên đất</div>
+        <div class="form-group">
+            <label>Địa chỉ tài sản (Ghi rõ địa chỉ cũ và địa chỉ mới sau sáp nhập)</label>
+            <textarea id="in-address" oninput="updatePoster()">Khu phố 8, phường Phước Hội, thị xã La Gi, tỉnh Bình Thuận (Nay là Tổ dân phố 4, Phường Phước Hội, tỉnh Lâm Đồng).</textarea>
+        </div>
+        <div class="form-group">
+            <label>Công trình sở hữu trên đất (Mỗi ý 1 dòng, tự chia 2 cột)</label>
+            <textarea id="in-assets" oninput="updatePoster()">- Kho lạnh, Cấp đông
+- Khu văn phòng
+- Nhà sơ chế
+- Khu luộc và xử lý nước thải
+- Khu nhà ở</textarea>
+        </div>
+        <div class="form-group">
+            <label>Điểm nổi bật & Tiềm năng (Mỗi ý 1 dòng)</label>
+            <textarea id="in-highlights" oninput="updatePoster()">- Hẻm 136 Đinh Bộ Lĩnh, cách mặt đường Đinh Bộ Lĩnh 300m, ô tô đi vào tận nơi
+- Đường bê tông rộng 5 mét
+- Địa thế đẹp, nằm ngay trung tâm phường Phước Hội
+- Tường rào khuôn viên và cơ sở vật chất rõ ràng. Phù hợp kinh doanh và làm kho bãi.</textarea>
+        </div>
+
+        <div class="form-section-title">4. Liên hệ & Tạo mã QR tự động</div>
+        <div class="form-group">
+            <label>Cán bộ liên hệ & SĐT (Mỗi người 1 dòng)</label>
+            <textarea id="in-contact" style="min-height: 54px;" oninput="updatePoster()">- Mr Thắng: 0989959590
+- Mr Hoàng Anh: 0933627090</textarea>
+        </div>
+        <div class="form-group">
+            <label>Link Google Maps (Tự động tạo QR Vị trí)</label>
+            <input type="text" id="in-qr-map" value="https://maps.google.com/?q=10.6725,107.7712" oninput="generateQRs()">
+        </div>
+        <div class="form-group">
+            <label>Link Google Drive (Tự động tạo QR Pháp lý số)</label>
+            <input type="text" id="in-qr-doc" value="https://drive.google.com" oninput="generateQRs()">
+        </div>
+
+        <div class="form-section-title">5. Hình ảnh tài sản thực tế (2 ảnh)</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="file-input-box">
+                    📷 Chọn Ảnh 1 (Đường vào)
+                    <input type="file" accept="image/*" onchange="loadPhoto(event, 'out-img-1')">
+                </label>
+                <input type="text" id="in-cap-1" value="Đường đi vào tài sản" style="margin-top:6px; font-size:12.5px;" oninput="updatePoster()">
+            </div>
+            <div class="form-group">
+                <label class="file-input-box">
+                    📷 Chọn Ảnh 2 (Hiện trạng)
+                    <input type="file" accept="image/*" onchange="loadPhoto(event, 'out-img-2')">
+                </label>
+                <input type="text" id="in-cap-2" value="Cơ sở hạ tầng và nhà xưởng" style="margin-top:6px; font-size:12.5px;" oninput="updatePoster()">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="exportPoster()">
+                ⬇️ XUẤT & TẢI ẢNH POSTER (HD)
+            </button>
+            <button class="btn btn-secondary" onclick="copyCaption()">
+                📋 COPY CAPTION ĐĂNG ZALO / FACEBOOK
+            </button>
+        </div>
+    </div>
+
+    <!-- CỘT PHẢI: BẢN XEM TRƯỚC TRỰC TIẾP -->
+    <div class="preview-wrapper">
+        <div class="preview-label">👁️ BẢN XEM TRƯỚC (Quét thử QR ngay trên màn hình)</div>
+        <div class="preview-scale-box">
+            <div id="poster-canvas">
+                <div>
+                    <!-- Header -->
+                    <div class="p-header">
+                        <div class="p-logo">
+                            <img src="data:image/png;base64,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" alt="VietinBank Logo">
+                        </div>
+                        <div class="p-branch-info">
+                            <div>NGÂN HÀNG TMCP CÔNG THƯƠNG VIỆT NAM</div>
+                            <div id="out-branch">VIETINBANK - CHI NHÁNH BÌNH THUẬN</div>
+                        </div>
+                    </div>
+                    <div class="p-divider-bar"></div>
+
+                    <!-- Tiêu đề chính -->
+                    <div class="p-main-title">THÔNG BÁO BÁN ĐẤU GIÁ TÀI SẢN</div>
+
+                    <!-- Nội dung 6 mục -->
+                    <div class="p-body">
+                        <!-- Mục 1 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">1</span> THÔNG TIN CHUNG VÀ GIÁ KHỞI ĐIỂM</div>
+                            <div class="p-price-line">
+                                <span id="out-branch-short">VietinBank Bình Thuận</span>: 
+                                <span class="p-price-highlight">Giá bán <span id="out-price">4.339.027.000 đồng</span></span>
+                            </div>
+                            <table class="p-table">
+                                <tr>
+                                    <td class="lbl">Thửa đất</td>
+                                    <td class="val" id="out-thua">1090 ; 88</td>
+                                    <td rowspan="3" style="width: 56%;">
+                                        <div style="font-weight: 800; color: var(--vtb-blue-dark); margin-bottom: 2px;">Phân loại đất chi tiết:</div>
+                                        <div class="p-land-types" id="out-land-detail">- Đất ở đô thị: 175 m²
+- Đất chuyên dùng SXKD: 1276 m²
+- Đất trồng cây hàng năm: 630,3 m²</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Tờ bản đồ</td>
+                                    <td class="val" id="out-to">5 ; 02</td>
+                                </tr>
+                                <tr>
+                                    <td class="lbl">Tổng diện tích</td>
+                                    <td class="val" id="out-area">2081,3 m²</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Mục 2 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">2</span> ĐỊA CHỈ TÀI SẢN</div>
+                            <div class="p-text">
+                                <strong>Địa chỉ:</strong> <span id="out-address">Khu phố 8, phường Phước Hội, thị xã La Gi, tỉnh Bình Thuận (Nay là Tổ dân phố 4, Phường Phước Hội, tỉnh Lâm Đồng).</span>
+                            </div>
+                        </div>
+
+                        <!-- Mục 3 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">3</span> CÔNG TRÌNH SỞ HỮU TRÊN ĐẤT</div>
+                            <div class="p-grid-list" id="out-assets"></div>
+                        </div>
+
+                        <!-- Mục 4 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">4</span> ĐIỂM NỔI BẬT VÀ TIỀM NĂNG</div>
+                            <div class="p-bullet-list" id="out-highlights"></div>
+                        </div>
+
+                        <!-- Mục 5 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">5</span> THÔNG TIN LIÊN HỆ VÀ TRA CỨU PHÁP LÝ</div>
+                            <div class="p-contact-qr-box">
+                                <div class="p-contact-left">
+                                    <div style="font-weight: 700; color: #334155;">Thông tin liên hệ:</div>
+                                    <div class="p-contact-phones" id="out-contact">- Mr Thắng: 0989959590
+- Mr Hoàng Anh: 0933627090</div>
+                                    <div style="font-size: 11.5px; font-weight: 700; color: var(--vtb-blue-dark);">📍 Vị trí bản đồ &amp; Hồ sơ pháp lý số 👉</div>
+                                </div>
+                                <div class="p-qr-right">
+                                    <div class="p-qr-item">
+                                        <div class="p-qr-caption">Quét mã QR xem<br>vị trí tài sản</div>
+                                        <div class="p-qr-box" id="qr-map-box"></div>
+                                    </div>
+                                    <div class="p-qr-item">
+                                        <div class="p-qr-caption">Quét mã QR xem<br>pháp lý số</div>
+                                        <div class="p-qr-box" id="qr-doc-box"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mục 6 -->
+                        <div>
+                            <div class="p-sec-title"><span class="p-icon">6</span> HÌNH ẢNH TÀI SẢN THỰC TẾ</div>
+                            <div class="p-photos-grid">
+                                <div class="p-photo-card">
+                                    <div class="p-photo-frame" id="frame-1">
+                                        <span>Chưa chọn ảnh 1</span>
+                                    </div>
+                                    <div class="p-photo-cap" id="out-cap-1">Đường đi vào tài sản</div>
+                                </div>
+                                <div class="p-photo-card">
+                                    <div class="p-photo-frame" id="frame-2">
+                                        <span>Chưa chọn ảnh 2</span>
+                                    </div>
+                                    <div class="p-photo-cap" id="out-cap-2">Cơ sở hạ tầng và nhà xưởng</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer chuẩn NDTH VietinBank -->
+                <div class="p-footer">
+                    <div class="p-footer-top">
+                        <span>📞 Hotline: 1900 558 868</span>
+                        <span>www.vietinbank.vn</span>
+                    </div>
+                    <div class="p-flower-ribbon"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal hiển thị ảnh để lưu nhanh trên iPhone/Android -->
+<div class="modal" id="result-modal" onclick="if(event.target===this) this.classList.remove('active')">
+    <div class="modal-content">
+        <div class="modal-tip">📱 Trên điện thoại: Nhấn giữ vào ảnh bên dưới chọn <b>"Lưu vào Ảnh"</b> (hoặc Tải xuống)</div>
+        <img id="final-poster-img" src="" alt="Poster VietinBank">
+        <button class="btn btn-secondary" onclick="document.getElementById('result-modal').classList.remove('active')">Đóng cửa sổ</button>
+    </div>
+</div>
+
+<script>
+    function clearForm() {
+        const ids = ['in-price', 'in-thua', 'in-to', 'in-area', 'in-land-detail', 'in-address', 'in-assets', 'in-highlights', 'in-contact', 'in-qr-map', 'in-qr-doc'];
+        ids.forEach(id => document.getElementById(id).value = '');
+        document.getElementById('frame-1').innerHTML = '<span>Chưa chọn ảnh 1</span>';
+        document.getElementById('frame-2').innerHTML = '<span>Chưa chọn ảnh 2</span>';
+        updatePoster();
+        generateQRs();
+    }
+
+    function updatePoster() {
+        document.getElementById('out-branch').innerText = document.getElementById('in-branch').value;
+        document.getElementById('out-branch-short').innerText = document.getElementById('in-branch-short').value;
+        document.getElementById('out-price').innerText = document.getElementById('in-price').value;
+        document.getElementById('out-thua').innerText = document.getElementById('in-thua').value;
+        document.getElementById('out-to').innerText = document.getElementById('in-to').value;
+        document.getElementById('out-area').innerText = document.getElementById('in-area').value;
+        document.getElementById('out-land-detail').innerText = document.getElementById('in-land-detail').value;
+        document.getElementById('out-address').innerText = document.getElementById('in-address').value;
+        document.getElementById('out-highlights').innerText = document.getElementById('in-highlights').value;
+        document.getElementById('out-contact').innerText = document.getElementById('in-contact').value;
+        document.getElementById('out-cap-1').innerText = document.getElementById('in-cap-1').value;
+        document.getElementById('out-cap-2').innerText = document.getElementById('in-cap-2').value;
+
+        const assetsRaw = document.getElementById('in-assets').value.split('\n').filter(line => line.trim() !== '');
+        const assetsContainer = document.getElementById('out-assets');
+        assetsContainer.innerHTML = '';
+        assetsRaw.forEach(item => {
+            const div = document.createElement('div');
+            div.innerText = item.trim();
+            assetsContainer.appendChild(div);
+        });
+    }
+
+    function generateQRs() {
+        const mapUrl = document.getElementById('in-qr-map').value.trim() || 'https://maps.google.com';
+        const docUrl = document.getElementById('in-qr-doc').value.trim() || 'https://vietinbank.vn';
+
+        const mapBox = document.getElementById('qr-map-box');
+        const docBox = document.getElementById('qr-doc-box');
+        mapBox.innerHTML = '';
+        docBox.innerHTML = '';
+
+        new QRCode(mapBox, {
+            text: mapUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+
+        new QRCode(docBox, {
+            text: docUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    }
+
+    function loadPhoto(event, targetId) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const frameId = targetId === 'out-img-1' ? 'frame-1' : 'frame-2';
+            document.getElementById(frameId).innerHTML = `<img src="${e.target.result}" alt="Ảnh tài sản">`;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function adjustMobileScale() {
+        const poster = document.getElementById('poster-canvas');
+        const screenW = window.innerWidth;
+        if (screenW < 580) {
+            const scale = (screenW - 28) / 540;
+            poster.style.transform = `scale(${scale})`;
+            poster.parentElement.style.height = (poster.offsetHeight * scale + 16) + 'px';
+        } else {
+            poster.style.transform = 'none';
+            poster.parentElement.style.height = 'auto';
+        }
+    }
+
+    async function exportPoster() {
+        const poster = document.getElementById('poster-canvas');
+        const prevTransform = poster.style.transform;
+        poster.style.transform = 'none';
+
+        try {
+            const canvas = await html2canvas(poster, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            });
+            const dataUrl = canvas.toDataURL('image/png');
+
+            document.getElementById('final-poster-img').src = dataUrl;
+            document.getElementById('result-modal').classList.add('active');
+
+            const link = document.createElement('a');
+            link.download = 'ThongBao_DauGia_VietinBank.png';
+            link.href = dataUrl;
+            link.click();
+        } catch (err) {
+            alert('Có lỗi khi xuất ảnh: ' + err.message);
+        } finally {
+            poster.style.transform = prevTransform;
+        }
+    }
+
+    function copyCaption() {
+        const branch = document.getElementById('in-branch-short').value;
+        const price = document.getElementById('in-price').value;
+        const area = document.getElementById('in-area').value;
+        const thua = document.getElementById('in-thua').value;
+        const to = document.getElementById('in-to').value;
+        const address = document.getElementById('in-address').value;
+        const highlights = document.getElementById('in-highlights').value;
+        const contact = document.getElementById('in-contact').value;
+        const mapUrl = document.getElementById('in-qr-map').value;
+        const docUrl = document.getElementById('in-qr-doc').value;
+
+        const caption = `📢 [${branch.toUpperCase()}] THÔNG BÁO BÁN ĐẤU GIÁ TÀI SẢN
+💰 Giá khởi điểm: ${price}
+📐 Diện tích: ${area} (Thửa số ${thua}, Tờ bản đồ ${to})
+📍 Địa chỉ: ${address}
+
+✨ Điểm nổi bật & Tiềm năng:
+${highlights}
+
+📂 Tra cứu hồ sơ pháp lý số: ${docUrl}
+🗺️ Xem vị trí trên Google Maps: ${mapUrl}
+
+☎️ Liên hệ cán bộ phụ trách để xem tài sản và hướng dẫn thủ tục:
+${contact}
+
+#VietinBank #BanDauGiaTaiSan #BatDongSan`;
+
+        navigator.clipboard.writeText(caption).then(() => {
+            alert('✅ Đã copy nội dung bài đăng! Anh chỉ cần mở Zalo/Facebook và Dán (Paste).');
+        });
+    }
+
+    window.addEventListener('resize', adjustMobileScale);
+    window.onload = function() {
+        updatePoster();
+        generateQRs();
+        adjustMobileScale();
+    };
+</script>
+
+</body>
+</html>
