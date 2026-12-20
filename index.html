@@ -167,8 +167,9 @@
     /* Poster formats */
     #poster {
       width: 794px;
+      height: 1123px;
       min-height: 1123px;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bot) 84%, var(--footer-sky) 100%);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 34%, var(--sky-bot) 84%, var(--footer-sky) 100%);
       border: 1px solid #8bb8d4;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
       overflow: hidden;
@@ -180,11 +181,13 @@
 
     #poster.fmt-4x5 {
       width: 864px;
+      height: 1080px;
       min-height: 1080px;
     }
 
     #poster.fmt-1x1 {
       width: 900px;
+      height: 900px;
       min-height: 900px;
     }
 
@@ -234,17 +237,29 @@
     .header-spacer { width: 112px; height: 1px; }
 
     .poster-body {
-      padding: 16px 26px 14px;
+      padding: 18px 28px 18px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .poster-main {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .poster-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .poster-title {
       text-align: center;
-      font-size: 28px;
+      font-size: 33px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
@@ -254,7 +269,7 @@
     }
 
     .sec-hd {
-      font-size: 14.5px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
@@ -262,7 +277,7 @@
     }
 
     .price-row {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 6px;
@@ -271,24 +286,24 @@
     .price-row .price-val {
       color: var(--red);
       font-weight: 900;
-      font-size: 16.5px;
+      font-size: 19.5px;
     }
 
     table.asset-table {
       width: 100%;
       border-collapse: collapse;
       background: rgba(255, 255, 255, 0.78);
-      font-size: 13.5px;
+      font-size: 15px;
     }
 
     table.asset-table td {
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 7px 12px;
       vertical-align: top;
     }
 
     .text-block {
-      font-size: 13.5px;
+      font-size: 15.2px;
       line-height: 1.4;
       white-space: pre-line;
       color: var(--text);
@@ -298,7 +313,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px 20px;
-      font-size: 13.5px;
+      font-size: 15px;
       line-height: 1.38;
     }
 
@@ -308,23 +323,28 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--navy);
       padding: 6px 12px;
-      font-size: 13.5px;
+      font-size: 15.2px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .contact-row {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
-      align-items: center;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 16px;
+      align-items: start;
       margin-top: 4px;
     }
 
     .contact-box {
-      font-size: 13.5px;
-      line-height: 1.48;
+      font-size: 15.2px;
+      line-height: 1.5;
       white-space: pre-line;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(107, 154, 184, 0.55);
+      border-radius: 6px;
+      padding: 10px 12px;
+      min-height: 132px;
     }
 
     .qr-pair {
@@ -332,6 +352,9 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       text-align: center;
+      justify-self: end;
+      width: 100%;
+      max-width: 280px;
     }
 
     .qr-item {
@@ -342,15 +365,15 @@
     }
 
     .qr-cap {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 3px;
     }
 
     .qr-holder {
-      width: 86px;
-      height: 86px;
+      width: 102px;
+      height: 102px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -358,41 +381,89 @@
     }
 
     /* Poster layout presets */
-    #poster.layout-hero .hero-banner {
+    .hero-banner {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 10px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1.5px solid var(--navy);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 9px 14px;
-      margin-bottom: 6px;
+      padding: 8px 14px;
     }
 
-    #poster.layout-hero .price-row,
-    #poster.layout-hero .deadline-strip {
+    .hero-banner .price-row,
+    .hero-banner .deadline-strip {
       margin: 0;
       background: transparent;
       border: none;
       padding: 0;
     }
 
+    #poster.layout-hero .hero-banner {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--navy);
+      padding: 12px 16px;
+    }
+
+    #poster.layout-hero .price-row .price-val {
+      font-size: 20px;
+    }
+
+    .info-grid-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     #poster.layout-compact .info-grid-compact {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 16px;
-      align-items: start;
+      gap: 12px 18px;
+      align-items: stretch;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(107, 154, 184, 0.65);
+      border-radius: 7px;
+      padding: 10px 14px;
+    }
+
+    #poster.layout-compact .two-col {
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
 
     #poster.layout-standee .poster-body {
-      padding: 24px 30px 22px;
+      padding: 24px 32px 22px;
       gap: 16px;
     }
 
     #poster.layout-standee .poster-title {
-      font-size: 32px;
-      margin-bottom: 14px;
+      font-size: 33px;
+      margin-bottom: 6px;
+    }
+
+    #poster.layout-standee .img-frame {
+      height: 245px;
+    }
+
+    #poster.fmt-1x1 .poster-body {
+      padding: 12px 24px 12px;
+      gap: 8px;
+    }
+
+    #poster.fmt-1x1 .poster-title {
+      font-size: 24px;
+      margin: 0 0 4px;
+    }
+
+    #poster.fmt-1x1 .contact-box {
+      min-height: 86px;
+      padding: 8px 10px;
+    }
+
+    #poster.fmt-1x1 .qr-holder {
+      width: 72px;
+      height: 72px;
     }
 
     /* Image layouts for section 6 */
@@ -410,10 +481,10 @@
 
     .img-frame {
       width: 100%;
-      height: 176px;
+      height: 248px;
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px dashed var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -422,13 +493,13 @@
     }
 
     /* Per-photo frame shapes */
-    .img-frame.shape-landscape { aspect-ratio: 4 / 3; height: auto; }
-    .img-frame.shape-portrait { aspect-ratio: 3 / 4; height: auto; max-height: 250px; }
-    .img-frame.shape-square { aspect-ratio: 1 / 1; height: auto; max-height: 220px; }
+    .img-frame.shape-landscape { aspect-ratio: 16 / 9; height: auto; max-height: 235px; }
+    .img-frame.shape-portrait { aspect-ratio: 4 / 5; height: auto; max-height: 245px; }
+    .img-frame.shape-square { aspect-ratio: 1 / 1; height: auto; max-height: 230px; }
 
-    #poster.fmt-1x1 .img-frame.shape-portrait { max-height: 175px; }
-    #poster.fmt-1x1 .img-frame.shape-square { max-height: 160px; }
-    #poster.fmt-1x1 .img-frame:not([class*="shape-"]) { height: 132px; }
+    #poster.fmt-1x1 .img-frame.shape-portrait { max-height: 165px; }
+    #poster.fmt-1x1 .img-frame.shape-square { max-height: 155px; }
+    #poster.fmt-1x1 .img-frame:not([class*="shape-"]) { height: 152px; }
 
     .img-frame img {
       width: 100%;
@@ -459,7 +530,7 @@
 
     .img-cap {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--navy);
       margin-top: 4px;
@@ -509,7 +580,7 @@
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Bản v12: 4 bố cục poster, bộ chọn kiểu khung + khớp/phủ + tâm cắt + xoay ảnh riêng cho từng ảnh, chân trang 42px trơn.</div>
+    <div class="status-bar" id="statusBar">Bản v15: Tăng cỡ chữ toàn poster cân đối, mở rộng khung QR & ảnh mục 6 để lấp đầy khoảng trống sau mục 5.</div>
   </div>
 
   <div class="panel photo-controls-grid" id="photoPanel">
@@ -671,7 +742,7 @@
     </div>
 
     <div class="poster-body">
-      <div>
+      <div class="poster-main">
         <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
 
         <div class="hero-banner" id="heroBanner">
@@ -736,7 +807,7 @@
         </div>
       </div>
 
-      <div>
+      <div class="poster-photos">
         <div class="sec-hd">6. Hình ảnh tài sản thực tế</div>
         <div class="img-pair" id="imgPair">
           <div>
@@ -781,16 +852,39 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
+    const LAYOUT_SUGGESTIONS = {
+      standard: {
+        assets: '- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành; ranh giới, mốc giới bàn giao theo thực tế.',
+        contact: '- Cán bộ phụ trách: Mr. Lâm (Nguyễn Hữu Lâm) - VietinBank Chi nhánh Bình Thuận\n- Hỗ trợ hồ sơ, xem hiện trạng & hướng dẫn đăng ký tham gia đấu giá.'
+      },
+      hero: {
+        assets: '- Giá khởi điểm cạnh tranh, thời hạn nộp hồ sơ rõ ràng theo thông báo phát hành.',
+        contact: '- Liên hệ trực tiếp VietinBank Chi nhánh Bình Thuận để nhận quy chế & lịch xem tài sản.'
+      },
+      compact: {
+        assets: '- Đất & tài sản gắn liền theo GCN; tối ưu hiển thị gọn trên Zalo/Facebook.',
+        contact: '- VietinBank Chi nhánh Bình Thuận - Quét mã QR bên cạnh để xem vị trí và hồ sơ GCN.'
+      },
+      standee: {
+        assets: '- Tài sản gắn liền với đất theo hồ sơ đấu giá; phù hợp in standee/treo tại điểm giao dịch.',
+        contact: '- VietinBank Chi nhánh Bình Thuận - Vui lòng liên hệ sớm để được tư vấn hồ sơ pháp lý.'
+      }
+    };
+
     function buildHighlightSuggestion() {
       const area = document.getElementById('inArea').value.trim();
       const addr = document.getElementById('inAddress').value.trim();
+      const layout = document.getElementById('posterLayout')?.value || 'standard';
       const region = addr.includes('Đức Linh') || addr.includes('Trà Tân') || addr.includes('Lâm Đồng')
         ? 'Khu vực Trà Tân - Đức Linh - Lâm Đồng, kết nối liên vùng thuận tiện'
         : 'Khu vực có hạ tầng kết nối thuận tiện, dễ tiếp cận';
-      const scale = area.includes('18.') || area.includes('m²')
-        ? `Quỹ đất ${area}, phù hợp đầu tư dài hạn hoặc khai thác theo quy hoạch`
-        : 'Quỹ đất rõ ràng, thuận tiện đánh giá phương án khai thác';
-      return `- ${region}\n- ${scale}\n- Hồ sơ pháp lý minh bạch, hỗ trợ tra cứu trực tiếp qua mã QR`;
+      const scale = area.includes('m²')
+        ? `Quỹ đất ${area}, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp`
+        : 'Quỹ đất rộng, thuận tiện đánh giá phương án khai thác';
+      const tail = layout === 'hero'
+        ? 'Mức giá khởi điểm minh bạch, tiến độ hồ sơ rõ ràng'
+        : 'Hồ sơ pháp lý đầy đủ, tra cứu nhanh vị trí và GCN qua mã QR';
+      return `- ${region}\n- ${scale}\n- ${tail}`;
     }
 
     function applyHighlightSuggestion() {
@@ -835,7 +929,13 @@
       const poster = document.getElementById('poster');
       poster.classList.remove('layout-standard', 'layout-hero', 'layout-compact', 'layout-standee');
       poster.classList.add(`layout-${layout}`);
-      document.getElementById('statusBar').textContent = `Đã đổi bố cục poster sang: ${layout}.`;
+      const preset = LAYOUT_SUGGESTIONS[layout];
+      if (preset) {
+        document.getElementById('inAssets').value = preset.assets;
+        document.getElementById('inContact').value = preset.contact;
+        syncPoster();
+      }
+      document.getElementById('statusBar').textContent = `Đã đổi bố cục poster sang: ${layout} và đồng bộ mẫu gợi ý.`;
     }
 
     function applyFormat() {
@@ -918,8 +1018,7 @@
         try {
           new QRCode(holder, {
             text: text,
-            width: 84,
-            height: 84,
+            width: 100, height: 100,
             correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined
           });
           return;
@@ -930,8 +1029,7 @@
       const img = document.createElement('img');
       img.crossOrigin = 'anonymous';
       img.alt = 'QR';
-      img.style.width = '84px';
-      img.style.height = '84px';
+      img.style.width = '100px'; img.style.height = '100px';
       img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(text);
       img.onerror = () => {
         holder.innerHTML = '<div style="font-size:9px;color:#b91c1c;">Lỗi tải QR</div>';
