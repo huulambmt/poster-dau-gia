@@ -389,7 +389,7 @@
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Đã sửa lỗi cú pháp JS, giữ dải chân trang 84px trơn không chữ.</div>
+    <div class="status-bar" id="statusBar">Bản v9: đã thêm fallback QR khi lỗi CDN, xử lý an toàn xuất PNG & kiểm tra lỗi chi tiết.</div>
   </div>
 
   <div class="panel open" id="qrQuickBar" style="grid-template-columns: 1fr 1fr auto; align-items: end; background: #eef6ff; border-color: #7dd3fc;">
@@ -619,16 +619,39 @@
       document.getElementById('statusBar').textContent = 'Đã cập nhật và xuất lại 2 mã QR (Vị trí tài sản & Giấy chứng nhận TS).';
     }
 
+    function drawSingleQR(holder, text) {
+      holder.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(holder, {
+            text: text,
+            width: 88,
+            height: 88,
+            correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined
+          });
+          return;
+        } catch (e) {
+          console.warn('QRCode lib error:', e);
+        }
+      }
+      // Fallback: dùng dịch vụ tạo ảnh QR nếu thư viện qrcodejs bị chặn/lỗi
+      const img = document.createElement('img');
+      img.crossOrigin = 'anonymous';
+      img.alt = 'QR';
+      img.style.width = '88px';
+      img.style.height = '88px';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(text);
+      img.onerror = () => {
+        holder.innerHTML = '<div style="font-size:9px;color:#b91c1c;padding:4px;">Lỗi tải QR<br>Kiểm tra mạng</div>';
+      };
+      holder.appendChild(img);
+    }
+
     function renderQRs() {
-      if (typeof QRCode === 'undefined') return;
       const mapsUrl = document.getElementById('inQrMaps').value.trim() || 'https://maps.google.com';
       const driveUrl = document.getElementById('inQrDrive').value.trim() || 'https://drive.google.com';
-      const mapsEl = document.getElementById('qrMaps');
-      const driveEl = document.getElementById('qrDrive');
-      mapsEl.innerHTML = '';
-      driveEl.innerHTML = '';
-      new QRCode(mapsEl, { text: mapsUrl, width: 88, height: 88 });
-      new QRCode(driveEl, { text: driveUrl, width: 88, height: 88 });
+      drawSingleQR(document.getElementById('qrMaps'), mapsUrl);
+      drawSingleQR(document.getElementById('qrDrive'), driveUrl);
     }
 
     async function handleNoticeFile(input) {
@@ -720,22 +743,37 @@
 
     async function exportPNG() {
       const status = document.getElementById('statusBar');
+      if (typeof html2canvas === 'undefined') {
+        status.textContent = 'Lỗi xuất PNG: thư viện html2canvas chưa tải được (kiểm tra mạng/CDN hoặc F5).';
+        return;
+      }
       status.textContent = 'Đang xuất PNG...';
-      try {
-        const poster = document.getElementById('poster');
-        const canvas = await html2canvas(poster, {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: null
-        });
-        const link = document.createElement('a');
-        link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        status.textContent = 'Đã xuất PNG thành công.';
-      } catch (err) {
-        status.textContent = `Lỗi xuất PNG: ${err && err.message ? err.message : 'không thể xuất ảnh'}.`;
+      const poster = document.getElementById('poster');
+      for (const sc of [2, 1]) {
+        try {
+          const canvas = await html2canvas(poster, {
+            scale: sc,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: '#cfeefa',
+            logging: false
+          });
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          status.textContent = `Đã xuất PNG thành công (scale ${sc}x).`;
+          return;
+        } catch (err) {
+          console.error('exportPNG scale', sc, err);
+          if (sc === 1) {
+            const msg = (err && err.message) ? err.message : 'canvas bị chặn CORS hoặc lỗi bộ nhớ';
+            status.textContent = `Không xuất được PNG: ${msg}. Thử bấm "Để trống 2 ô ảnh" rồi xuất lại.`;
+          }
+        }
       }
     }
 
