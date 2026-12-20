@@ -6,32 +6,33 @@
   <title>Thông báo bán đấu giá tài sản - VietinBank Chi nhánh Bình Thuận</title>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
-      --bg-top: #dceef8;
-      --bg-mid: #eef6fb;
-      --bg-bot: #d6eaf6;
-      --navy: #0b2d52;
-      --blue: #005993;
-      --red: #d71249;
-      --border: #6f94ae;
-      --text: #102438;
-      --muted: #4b657a;
-      --alert-bg: #fff4f6;
+      --bg-top: #cfe6f5;
+      --bg-mid: #e6f2fa;
+      --bg-bot: #c7e2f3;
+      --navy: #0b2342;
+      --blue: #005596;
+      --red: #d91c38;
+      --border: #7699b3;
+      --text: #0f2438;
+      --alert-bg: #fff3f5;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 12px 44px;
+      padding: 18px 12px 48px;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background: #1e293b;
+      background: #1b2430;
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .toolbar {
@@ -41,7 +42,7 @@
       color: #f8fafc;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -52,27 +53,38 @@
     .toolbar-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
     button, .btn-file {
-      background: #0284c7;
+      background: #0369a1;
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 7px 11px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     button.secondary, .btn-file { background: #334155; }
     button.success { background: #0f766e; }
-    button:hover, .btn-file:hover { opacity: 0.92; }
+    button.accent { background: #b91c1c; }
+    button:hover, .btn-file:hover { filter: brightness(1.08); }
     input[type="file"] { display: none; }
 
-    .editor-panel {
+    .status-bar {
+      width: 100%;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding-top: 2px;
+    }
+
+    .panel {
       width: 100%;
       max-width: 794px;
       background: #f8fafc;
@@ -80,11 +92,11 @@
       border-radius: 10px;
       padding: 14px;
       display: none;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .editor-panel.open { display: grid; }
+    .panel.open { display: grid; }
+    .editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
@@ -100,137 +112,151 @@
       color: #0f172a;
     }
 
-    /* Poster chuẩn tỷ lệ A4 dọc */
+    /* Poster chuẩn A4 dọc mô phỏng anh mau dau gia_3.jpg */
     #poster {
       width: 794px;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
-      border: 1px solid #9ab8cc;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #dff0fa 0%, #eef7fc 48%, #d7ebf7 100%);
+      border: 1px solid #99b7cb;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
       overflow: hidden;
       position: relative;
     }
 
-    .header {
-      background: linear-gradient(90deg, #cfe6f5 0%, #e6f2fa 55%, #c7e2f3 100%);
-      border-bottom: 2px solid var(--blue);
-      padding: 16px 24px 14px;
+    .header-wrap {
+      background: linear-gradient(90deg, #c7e2f4 0%, #e7f3fb 50%, #c4e0f3 100%);
+      border-bottom: 4px solid var(--red);
+      padding: 11px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .brand-left {
+    .logo-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
-    .brand-name {
-      font-size: 28px;
+    .logo-wordmark {
+      font-size: 27px;
       font-weight: 800;
       color: var(--blue);
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
       line-height: 1;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
     }
 
-    .branch-right {
+    .header-org {
       text-align: right;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
-    .branch-right .bank {
-      font-size: 14px;
+    .header-org .org-main {
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--navy);
       text-transform: uppercase;
+      letter-spacing: 0.2px;
     }
 
-    .branch-right .branch {
-      font-size: 16px;
+    .header-org .org-sub {
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--blue);
       text-transform: uppercase;
+      letter-spacing: 0.2px;
     }
 
-    .content {
-      padding: 18px 26px 20px;
+    .poster-body {
+      padding: 16px 26px 22px;
+      position: relative;
     }
 
-    .main-title {
+    .poster-title {
       text-align: center;
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 900;
       color: var(--navy);
-      letter-spacing: 0.4px;
-      margin: 4px 0 16px;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 2px 0 14px;
     }
 
-    .sec-title {
+    .sec-hd {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 16px;
+      gap: 7px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
-      margin: 14px 0 8px;
+      margin: 12px 0 6px;
     }
 
-    .price-line {
-      font-size: 16px;
+    .sec-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .price-row {
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
-    .price-line span {
+    .price-row .price-val {
       color: var(--red);
-      font-size: 18px;
       font-weight: 900;
+      font-size: 17px;
     }
 
-    table.info-table {
+    table.asset-table {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255, 255, 255, 0.58);
-      font-size: 14.5px;
+      background: rgba(255, 255, 255, 0.52);
+      font-size: 14px;
     }
 
-    table.info-table td {
+    table.asset-table td {
       border: 1px solid var(--border);
-      padding: 7px 10px;
+      padding: 6px 10px;
       vertical-align: top;
     }
 
-    .box-text {
-      font-size: 14.5px;
-      line-height: 1.48;
+    .text-block {
+      font-size: 14px;
+      line-height: 1.45;
       white-space: pre-line;
+      color: var(--text);
     }
 
-    .two-col-list {
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 20px;
-      font-size: 14.5px;
-      line-height: 1.45;
+      gap: 4px 22px;
+      font-size: 14px;
+      line-height: 1.42;
     }
 
-    .deadline-box {
+    .deadline-strip {
       margin-top: 10px;
       background: var(--alert-bg);
       border: 1.5px solid var(--red);
       border-left: 5px solid var(--red);
-      padding: 8px 12px;
-      font-size: 14.5px;
-      font-weight: 700;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 800;
       color: #881337;
     }
 
-    .contact-qr-grid {
+    .contact-row {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 14px;
@@ -238,52 +264,52 @@
       margin-top: 4px;
     }
 
-    .contact-lines {
-      font-size: 14.5px;
-      line-height: 1.55;
+    .contact-box {
+      font-size: 14px;
+      line-height: 1.52;
       white-space: pre-line;
     }
 
-    .qr-wrap {
+    .qr-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       text-align: center;
     }
 
-    .qr-card {
+    .qr-item {
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px;
+      border-radius: 5px;
+      padding: 5px;
     }
 
-    .qr-label {
-      font-size: 11px;
+    .qr-cap {
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .qr-box {
-      width: 92px;
-      height: 92px;
+    .qr-holder {
+      width: 90px;
+      height: 90px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .photo-grid {
+    .img-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-top: 6px;
     }
 
-    .photo-slot {
+    .img-frame {
       width: 100%;
-      height: 175px;
+      height: 176px;
       background: #ffffff;
       border: 1.5px dashed var(--border);
       display: flex;
@@ -293,44 +319,38 @@
       position: relative;
     }
 
-    .photo-slot img {
+    .img-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: none;
     }
 
-    .photo-slot.has-img img { display: block; }
-    .photo-slot.has-img .blank-hint { display: none; }
+    .img-frame.filled img { display: block; }
+    .img-frame.filled .slot-label { display: none; }
 
-    .blank-hint {
+    .slot-label {
       font-size: 12px;
-      color: #7c95a8;
+      color: #6c879c;
       user-select: none;
     }
 
-    .photo-caption {
+    .img-cap {
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--navy);
       margin-top: 5px;
     }
 
-    .footer-bar {
-      margin-top: 16px;
+    .poster-footer {
       background: var(--blue);
       color: #fff;
-      font-size: 12.5px;
-      padding: 7px 24px;
+      font-size: 12px;
+      padding: 6px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .status-msg {
-      font-size: 12.5px;
-      color: #cbd5e1;
     }
   </style>
 </head>
@@ -338,21 +358,35 @@
 
   <div class="toolbar">
     <div class="toolbar-group">
-      <button type="button" onclick="toggleEditor()">Sửa nội dung</button>
-      <label class="btn-file" for="img1Input">Ảnh 1 (tùy chọn)</label>
-      <input type="file" id="img1Input" accept="image/*" onchange="loadSlotImage(this, 'slot1', 'img1')" />
-      <label class="btn-file" for="img2Input">Ảnh 2 (tùy chọn)</label>
-      <input type="file" id="img2Input" accept="image/*" onchange="loadSlotImage(this, 'slot2', 'img2')" />
+      <label class="btn-file" for="docFileInput">Add file thông báo (TXT/MD/PDF/DOCX)</label>
+      <input type="file" id="docFileInput" accept=".txt,.md,.csv,.json,.html,.pdf,.docx" onchange="handleNoticeFile(this)" />
+      <button type="button" class="secondary" onclick="togglePanel('textPanel')">Dán văn bản</button>
+      <button type="button" onclick="togglePanel('editorPanel')">Sửa nội dung</button>
+      <label class="btn-file" for="photo1Input">Ảnh 1</label>
+      <input type="file" id="photo1Input" accept="image/*" onchange="loadPhoto(this, 'frame1', 'photo1')" />
+      <label class="btn-file" for="photo2Input">Ảnh 2</label>
+      <input type="file" id="photo2Input" accept="image/*" onchange="loadPhoto(this, 'frame2', 'photo2')" />
       <button type="button" class="secondary" onclick="clearPhotos()">Để trống 2 ô ảnh</button>
     </div>
     <div class="toolbar-group">
-      <button type="button" class="success" onclick="exportPosterPNG()">Xuất PNG</button>
+      <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-msg" id="statusMsg">Mặc định để trống 2 ô ảnh để tiện ghép thủ công trên canvas.</div>
+    <div class="status-bar" id="statusBar">2 ô ảnh mặc định để trống để xuất poster sạch và tự ghép lên canvas.</div>
   </div>
 
-  <div class="editor-panel" id="editorPanel">
+  <div class="panel" id="textPanel">
+    <div class="field full">
+      <label>Dán nội dung thông báo đấu giá rồi bấm "Tách dữ liệu vào poster"</label>
+      <textarea id="rawNoticeText" rows="6" placeholder="Dán nội dung thông báo bán đấu giá tại đây..."></textarea>
+    </div>
+    <div class="field full" style="flex-direction: row; gap: 8px;">
+      <button type="button" onclick="parseNoticeText(document.getElementById('rawNoticeText').value)">Tách dữ liệu vào poster</button>
+      <button type="button" class="secondary" onclick="togglePanel('textPanel')">Đóng</button>
+    </div>
+  </div>
+
+  <div class="panel editor-grid" id="editorPanel">
     <div class="field">
       <label>Giá khởi điểm</label>
       <input id="inPrice" value="5.451.153.693 đồng" oninput="syncPoster()" />
@@ -375,7 +409,7 @@
     </div>
     <div class="field">
       <label>Phân loại đất chi tiết</label>
-      <input id="inLandType" value="Theo Giấy chứng nhận quyền sử dụng đất" oninput="syncPoster()" />
+      <input id="inLand" value="Theo Giấy chứng nhận quyền sử dụng đất" oninput="syncPoster()" />
     </div>
     <div class="field full">
       <label>Địa chỉ tài sản</label>
@@ -392,7 +426,7 @@
     </div>
     <div class="field full">
       <label>Thông tin liên hệ</label>
-      <textarea id="inContact" rows="2" oninput="syncPoster()">- Mr Lâm (Nguyễn Hữu Lâm) - QHKH VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</textarea>
+      <textarea id="inContact" rows="2" oninput="syncPoster()">- Mr Lâm (Nguyễn Hữu Lâm) - VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</textarea>
     </div>
     <div class="field">
       <label>Link QR Vị trí (Google Maps)</label>
@@ -413,35 +447,41 @@
   </div>
 
   <div id="poster">
-    <div class="header">
-      <div class="brand-left">
-        <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo VietinBank">
-          <circle cx="32" cy="32" r="30" fill="#005993"/>
-          <path d="M16 20h32v7H36v21h-8V27H16z" fill="#ffffff"/>
-          <circle cx="48" cy="18" r="6" fill="#d71249"/>
+    <div class="header-wrap">
+      <div class="logo-lockup">
+        <!-- Biểu trưng VietinBank: vòng tròn xanh đậm, khuyết mở dưới-phải, điểm nhấn đỏ -->
+        <svg width="46" height="40" viewBox="0 0 64 56" aria-label="Logo VietinBank">
+          <path d="M32 4C17.6 4 6 15.6 6 30c0 12.2 8.4 22.4 19.7 25.2l4.1-11.2C22.4 42.3 17 36.8 17 30c0-8.3 6.7-15 15-15 6.8 0 12.6 4.5 14.4 10.8l11.4-3.3C54.3 11.7 44.2 4 32 4z" fill="#005596"/>
+          <path d="M34.5 34.5l19.8-5.5c1.5 9.8-4.7 19.8-14.3 23.2l-5.5-17.7z" fill="#d91c38"/>
+          <circle cx="32" cy="30" r="6.2" fill="#005596"/>
         </svg>
-        <div class="brand-name">VietinBank</div>
+        <span class="logo-wordmark">VietinBank</span>
       </div>
-      <div class="branch-right">
-        <div class="bank">Ngân hàng TMCP Công Thương Việt Nam</div>
-        <div class="branch">VietinBank - Chi nhánh Bình Thuận</div>
+      <div class="header-org">
+        <div class="org-main">Ngân hàng TMCP Công Thương Việt Nam</div>
+        <div class="org-sub">VietinBank - Chi nhánh Bình Thuận</div>
       </div>
     </div>
 
-    <div class="content">
-      <h1 class="main-title">Thông báo bán đấu giá tài sản</h1>
+    <div class="poster-body">
+      <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
 
-      <div class="sec-title">1. Thông tin chung và giá khởi điểm</div>
-      <div class="price-line">
-        VietinBank Bình Thuận - Giá khởi điểm: <span id="outPrice">5.451.153.693 đồng</span>
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 12h6v1.8H9V12zm0 4h6v1.8H9V16z"/></svg>
+        </span>
+        1. Thông tin chung và giá khởi điểm
       </div>
-      <table class="info-table">
+      <div class="price-row">
+        VietinBank Bình Thuận: Giá khởi điểm <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+      </div>
+      <table class="asset-table">
         <tr>
-          <td style="width: 24%;"><strong>Thửa đất</strong></td>
+          <td style="width: 22%;"><strong>Thửa đất</strong></td>
           <td style="width: 26%;" id="outParcel">Cập nhật theo GCN</td>
-          <td rowspan="3" style="width: 50%;">
+          <td rowspan="3" style="width: 52%;">
             <strong>Phân loại đất chi tiết:</strong>
-            <div id="outLandType" style="margin-top: 4px;">Theo Giấy chứng nhận quyền sử dụng đất</div>
+            <div id="outLand" style="margin-top: 4px;">Theo Giấy chứng nhận quyền sử dụng đất</div>
           </td>
         </tr>
         <tr>
@@ -454,65 +494,101 @@
         </tr>
       </table>
 
-      <div class="sec-title">2. Địa chỉ tài sản</div>
-      <div class="box-text"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </span>
+        2. Địa chỉ tài sản
+      </div>
+      <div class="text-block"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
 
-      <div class="sec-title">3. Công trình sở hữu trên đất</div>
-      <div class="box-text" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><path d="M14.5 3.5l6 6-2.1 2.1-6-6 2.1-2.1zM4 18.5l8.8-8.8 2.1 2.1L6.1 20.6H4v-2.1z"/></svg>
+        </span>
+        3. Công trình sở hữu trên đất
+      </div>
+      <div class="text-block" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
 
-      <div class="sec-title">4. Điểm nổi bật và tiềm năng</div>
-      <div class="two-col-list" id="outHighlights">
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><circle cx="12" cy="12" r="10"/><path d="M10.5 16.5L6.5 12.5l1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z" fill="#fff"/></svg>
+        </span>
+        4. Điểm nổi bật và tiềm năng
+      </div>
+      <div class="two-col" id="outHighlights">
         <div>- Khu vực Đức Linh - Tánh Linh cũ, kết nối giao thông thuận tiện</div>
         <div>- Quỹ đất rộng, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp</div>
       </div>
 
-      <div class="deadline-box">
+      <div class="deadline-strip">
         THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
       </div>
 
-      <div class="sec-title">5. Thông tin liên hệ và tra cứu pháp lý</div>
-      <div class="contact-qr-grid">
-        <div class="contact-lines" id="outContact">- Mr Lâm (Nguyễn Hữu Lâm) - QHKH VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</div>
-        <div class="qr-wrap">
-          <div class="qr-card">
-            <div class="qr-label">Vị trí bản đồ</div>
-            <div class="qr-box" id="qrMaps"></div>
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><path d="M14.5 3.5l6 6-2.1 2.1-6-6 2.1-2.1zM4 18.5l8.8-8.8 2.1 2.1L6.1 20.6H4v-2.1z"/></svg>
+        </span>
+        5. Thông tin liên hệ và tra cứu pháp lý
+      </div>
+      <div class="contact-row">
+        <div class="contact-box" id="outContact">- Mr Lâm (Nguyễn Hữu Lâm) - VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</div>
+        <div class="qr-pair">
+          <div class="qr-item">
+            <div class="qr-cap">Quét mã QR xem vị trí</div>
+            <div class="qr-holder" id="qrMaps"></div>
           </div>
-          <div class="qr-card">
-            <div class="qr-label">Hồ sơ pháp lý</div>
-            <div class="qr-box" id="qrDrive"></div>
+          <div class="qr-item">
+            <div class="qr-cap">Quét mã QR xem pháp lý</div>
+            <div class="qr-holder" id="qrDrive"></div>
           </div>
         </div>
       </div>
 
-      <div class="sec-title">6. Hình ảnh tài sản thực tế</div>
-      <div class="photo-grid">
+      <div class="sec-hd">
+        <span class="sec-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#005596"><path d="M3 5h18v14H3V5zm2 2v10h14V7H5zm2 7l3-3.5 2.5 3 2-2 2.5 2.5H7z"/></svg>
+        </span>
+        6. Hình ảnh tài sản thực tế
+      </div>
+      <div class="img-pair">
         <div>
-          <div class="photo-slot" id="slot1">
-            <span class="blank-hint">Ô trống ảnh 1</span>
-            <img id="img1" alt="Ảnh hiện trạng 1" />
+          <div class="img-frame" id="frame1">
+            <span class="slot-label">Ô trống ảnh 1</span>
+            <img id="photo1" alt="Ảnh hiện trạng 1" />
           </div>
-          <div class="photo-caption" id="outCap1">Đường đi vào tài sản</div>
+          <div class="img-cap" id="outCap1">Đường đi vào tài sản</div>
         </div>
         <div>
-          <div class="photo-slot" id="slot2">
-            <span class="blank-hint">Ô trống ảnh 2</span>
-            <img id="img2" alt="Ảnh hiện trạng 2" />
+          <div class="img-frame" id="frame2">
+            <span class="slot-label">Ô trống ảnh 2</span>
+            <img id="photo2" alt="Ảnh hiện trạng 2" />
           </div>
-          <div class="photo-caption" id="outCap2">Hiện trạng khuôn viên tài sản</div>
+          <div class="img-cap" id="outCap2">Hiện trạng khuôn viên tài sản</div>
         </div>
       </div>
     </div>
 
-    <div class="footer-bar">
+    <div class="poster-footer">
       <span>Ngân hàng TMCP Công Thương Việt Nam - Chi nhánh Bình Thuận</span>
       <span>www.vietinbank.vn</span>
     </div>
   </div>
 
   <script>
-    function toggleEditor() {
-      document.getElementById('editorPanel').classList.toggle('open');
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('open');
+      ['textPanel', 'editorPanel'].forEach(p => document.getElementById(p).classList.remove('open'));
+      if (!isOpen) el.classList.add('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function syncPoster() {
@@ -521,7 +597,7 @@
       document.getElementById('outParcel').textContent = document.getElementById('inParcel').value.trim();
       document.getElementById('outSheet').textContent = document.getElementById('inSheet').value.trim();
       document.getElementById('outArea').textContent = document.getElementById('inArea').value.trim();
-      document.getElementById('outLandType').textContent = document.getElementById('inLandType').value.trim();
+      document.getElementById('outLand').textContent = document.getElementById('inLand').value.trim();
       document.getElementById('outAddress').textContent = document.getElementById('inAddress').value.trim();
       document.getElementById('outAssets').textContent = document.getElementById('inAssets').value.trim();
       document.getElementById('outContact').textContent = document.getElementById('inContact').value.trim();
@@ -532,53 +608,125 @@
         .split('\n')
         .map(s => s.trim())
         .filter(Boolean);
-      const wrap = document.getElementById('outHighlights');
-      wrap.innerHTML = lines.map(l => `<div>${escapeHtml(l)}</div>`).join('');
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      document.getElementById('outHighlights').innerHTML = lines.map(l => `<div>${escapeHtml(l)}</div>`).join('');
     }
 
     function renderQRs() {
       const mapsUrl = document.getElementById('inQrMaps').value.trim() || 'https://maps.google.com';
       const driveUrl = document.getElementById('inQrDrive').value.trim() || 'https://drive.google.com';
-
       const mapsEl = document.getElementById('qrMaps');
       const driveEl = document.getElementById('qrDrive');
       mapsEl.innerHTML = '';
       driveEl.innerHTML = '';
-
-      new QRCode(mapsEl, { text: mapsUrl, width: 90, height: 90 });
-      new QRCode(driveEl, { text: driveUrl, width: 90, height: 90 });
+      new QRCode(mapsEl, { text: mapsUrl, width: 88, height: 88 });
+      new QRCode(driveEl, { text: driveUrl, width: 88, height: 88 });
     }
 
-    function loadSlotImage(input, slotId, imgId) {
+    async function handleNoticeFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const status = document.getElementById('statusBar');
+      status.textContent = `Đang đọc file ${file.name}...`;
+      const ext = file.name.split('.').pop().toLowerCase();
+
+      try {
+        let text = '';
+        if (ext === 'pdf' && window.pdfjsLib) {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          const pages = [];
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            pages.push(content.items.map(it => it.str).join(' '));
+          }
+          text = pages.join('\n');
+        } else if (ext === 'docx' && window.mammoth) {
+          const buf = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer: buf });
+          text = res.value || '';
+        } else {
+          text = await file.text();
+          if (ext === 'html') {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = text;
+            text = tmp.innerText || tmp.textContent || '';
+          }
+        }
+        document.getElementById('rawNoticeText').value = text;
+        parseNoticeText(text);
+        status.textContent = `Đã đọc và tách dữ liệu từ ${file.name}. Kiểm tra lại bằng nút "Sửa nội dung".`;
+      } catch (err) {
+        status.textContent = `Không đọc được tự động ${file.name}. Hãy mở file copy văn bản vào nút "Dán văn bản".`;
+      }
+      input.value = '';
+    }
+
+    function parseNoticeText(raw) {
+      if (!raw || !raw.trim()) return;
+      const clean = raw.replace(/\r/g, '');
+
+      const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^
+:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
+      if (priceMatch) document.getElementById('inPrice').value = priceMatch[1].trim();
+
+      const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^
+:]*[:\-]?\s*([^
+]+)/i);
+      if (deadlineMatch) document.getElementById('inDeadline').value = deadlineMatch[1].trim();
+
+      const areaMatch = clean.match(/(?:tổng diện tích|diện tích)[^
+:]*[:\-]?\s*([0-9.,]+\s*m²?)/i);
+      if (areaMatch) document.getElementById('inArea').value = areaMatch[1].trim();
+
+      const parcelMatch = clean.match(/thửa đất[^
+:]*[:\-]?\s*([^
+;|]+)/i);
+      if (parcelMatch) document.getElementById('inParcel').value = parcelMatch[1].trim();
+
+      const sheetMatch = clean.match(/tờ bản đồ[^
+:]*[:\-]?\s*([^
+;|]+)/i);
+      if (sheetMatch) document.getElementById('inSheet').value = sheetMatch[1].trim();
+
+      const addrMatch = clean.match(/địa chỉ[^
+:]*[:\-]\s*([^
+]+)/i);
+      if (addrMatch) document.getElementById('inAddress').value = addrMatch[1].trim();
+
+      syncPoster();
+      document.getElementById('editorPanel').classList.add('open');
+    }
+
+    function loadPhoto(input, frameId, imgId) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         const img = document.getElementById(imgId);
-        const slot = document.getElementById(slotId);
+        const frame = document.getElementById(frameId);
         img.src = e.target.result;
-        slot.classList.add('has-img');
-        document.getElementById('statusMsg').textContent = `Đã nạp ${file.name} vào ${slotId}.`;
+        frame.classList.add('filled');
+        document.getElementById('statusBar').textContent = `Đã nạp ${file.name} vào ${frameId}.`;
       };
       reader.readAsDataURL(file);
     }
 
     function clearPhotos() {
-      ['slot1', 'slot2'].forEach(id => document.getElementById(id).classList.remove('has-img'));
-      ['img1', 'img2'].forEach(id => { document.getElementById(id).src = ''; });
-      ['img1Input', 'img2Input'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('statusMsg').textContent = 'Đã để trống 2 ô ảnh để xuất file sạch.';
+      ['frame1', 'frame2'].forEach(id => document.getElementById(id).classList.remove('filled'));
+      ['photo1', 'photo2'].forEach(id => { document.getElementById(id).src = ''; });
+      ['photo1Input', 'photo2Input'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('statusBar').textContent = 'Đã để trống 2 ô ảnh để xuất poster sạch.';
     }
 
-    async function exportPosterPNG() {
-      const status = document.getElementById('statusMsg');
-      status.textContent = 'Đang xuất ảnh PNG...';
-      const poster = document.getElementById('poster');
-      const canvas = await html2canvas(poster, { scale: 2, useCORS: true, backgroundColor: null });
+    async function exportPNG() {
+      const status = document.getElementById('statusBar');
+      status.textContent = 'Đang xuất PNG...';
+      const canvas = await html2canvas(document.getElementById('poster'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null
+      });
       const link = document.createElement('a');
       link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
       link.href = canvas.toDataURL('image/png');
@@ -587,21 +735,16 @@
     }
 
     function copyCaption() {
-      const price = document.getElementById('outPrice').textContent;
-      const deadline = document.getElementById('outDeadline').textContent;
-      const address = document.getElementById('outAddress').textContent;
-      const area = document.getElementById('outArea').textContent;
-      const contact = document.getElementById('outContact').textContent;
       const text = [
         'THÔNG BÁO BÁN ĐẤU GIÁ TÀI SẢN - VIETINBANK CHI NHÁNH BÌNH THUẬN',
-        `Giá khởi điểm: ${price}`,
-        `Diện tích: ${area}`,
-        `Địa chỉ: ${address}`,
-        `Hạn nộp hồ sơ: ${deadline}`,
-        `Liên hệ: ${contact}`
+        `Giá khởi điểm: ${document.getElementById('outPrice').textContent}`,
+        `Diện tích: ${document.getElementById('outArea').textContent}`,
+        `Địa chỉ: ${document.getElementById('outAddress').textContent}`,
+        `Hạn nộp hồ sơ: ${document.getElementById('outDeadline').textContent}`,
+        `Liên hệ: ${document.getElementById('outContact').textContent}`
       ].join('\n');
       navigator.clipboard.writeText(text).then(() => {
-        document.getElementById('statusMsg').textContent = 'Đã copy caption.';
+        document.getElementById('statusBar').textContent = 'Đã copy caption.';
       });
     }
 
