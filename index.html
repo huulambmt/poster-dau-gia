@@ -121,7 +121,7 @@
       position: relative;
     }
 
-            .header-wrap {
+    .header-wrap {
       background: linear-gradient(90deg, #b8e4f9 0%, #d4effc 50%, #9fd8f5 100%);
       border-bottom: 3px solid var(--red);
       padding: 13px 24px 11px;
@@ -363,20 +363,11 @@
       margin-top: 5px;
     }
 
-        .standee-footer {
+    .standee-footer {
       width: 100%;
       height: 84px;
       background: linear-gradient(90deg, #00457c 0%, var(--navy) 45%, #006bb3 100%);
       border-top: 3px solid var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 24px;
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-align: center;
     }
   </style>
 </head>
@@ -398,7 +389,7 @@
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Đã bỏ chấm đỏ, tăng cỡ chữ & giãn đều tiêu đề 2 dòng, mở rộng dải chân trang 84px kèm 1 dòng chân trang.</div>
+    <div class="status-bar" id="statusBar">Đã sửa lỗi cú pháp JS, giữ dải chân trang 84px trơn không chữ.</div>
   </div>
 
   <div class="panel open" id="qrQuickBar" style="grid-template-columns: 1fr 1fr auto; align-items: end; background: #eef6ff; border-color: #7dd3fc;">
@@ -487,7 +478,7 @@
   </div>
 
   <div id="poster">
-        <div class="header-wrap">
+    <div class="header-wrap">
       <div class="logo-box" aria-label="VietinBank">
         <span class="logo-text">VietinBank</span>
       </div>
@@ -574,7 +565,7 @@
       </div>
     </div>
 
-    <div class="standee-footer">VietinBank Chi nhánh Bình Thuận &bull; Nâng giá trị cuộc sống &bull; Thông báo bán đấu giá tài sản</div>
+    <div class="standee-footer" aria-hidden="true"></div>
   </div>
 
   <script>
@@ -629,6 +620,7 @@
     }
 
     function renderQRs() {
+      if (typeof QRCode === 'undefined') return;
       const mapsUrl = document.getElementById('inQrMaps').value.trim() || 'https://maps.google.com';
       const driveUrl = document.getElementById('inQrDrive').value.trim() || 'https://drive.google.com';
       const mapsEl = document.getElementById('qrMaps');
@@ -657,8 +649,7 @@
             const content = await page.getTextContent();
             pages.push(content.items.map(it => it.str).join(' '));
           }
-          text = pages.join('
-');
+          text = pages.join('\n');
         } else if (ext === 'docx' && window.mammoth) {
           const buf = await file.arrayBuffer();
           const res = await mammoth.extractRawText({ arrayBuffer: buf });
@@ -682,35 +673,24 @@
 
     function parseNoticeText(raw) {
       if (!raw || !raw.trim()) return;
-      const clean = raw.replace(/
-/g, '');
+      const clean = raw.replace(/\r/g, '');
 
-      const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^
-:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
+      const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^\n:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
       if (priceMatch) document.getElementById('inPrice').value = priceMatch[1].trim();
 
-      const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^
-:]*[:\-]?\s*([^
-]+)/i);
+      const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (deadlineMatch) document.getElementById('inDeadline').value = deadlineMatch[1].trim();
 
-      const areaMatch = clean.match(/(?:tổng diện tích|diện tích)[^
-:]*[:\-]?\s*([0-9.,]+\s*m²?)/i);
+      const areaMatch = clean.match(/(?:tổng diện tích|diện tích)[^\n:]*[:\-]?\s*([0-9.,]+\s*m²?)/i);
       if (areaMatch) document.getElementById('inArea').value = areaMatch[1].trim();
 
-      const parcelMatch = clean.match(/thửa đất[^
-:]*[:\-]?\s*([^
-;|]+)/i);
+      const parcelMatch = clean.match(/thửa đất[^\n:]*[:\-]?\s*([^\n;|]+)/i);
       if (parcelMatch) document.getElementById('inParcel').value = parcelMatch[1].trim();
 
-      const sheetMatch = clean.match(/tờ bản đồ[^
-:]*[:\-]?\s*([^
-;|]+)/i);
+      const sheetMatch = clean.match(/tờ bản đồ[^\n:]*[:\-]?\s*([^\n;|]+)/i);
       if (sheetMatch) document.getElementById('inSheet').value = sheetMatch[1].trim();
 
-      const addrMatch = clean.match(/địa chỉ[^
-:]*[:\-]\s*([^
-]+)/i);
+      const addrMatch = clean.match(/địa chỉ[^\n:]*[:\-]\s*([^\n]+)/i);
       if (addrMatch) document.getElementById('inAddress').value = addrMatch[1].trim();
 
       syncPoster();
@@ -738,30 +718,25 @@
       document.getElementById('statusBar').textContent = 'Đã để trống 2 ô ảnh để xuất poster sạch.';
     }
 
-    function loadLogo(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById('brandLogo').src = e.target.result;
-        document.getElementById('statusBar').textContent = `Đã cập nhật logo: ${file.name}.`;
-      };
-      reader.readAsDataURL(file);
-    }
-
     async function exportPNG() {
       const status = document.getElementById('statusBar');
       status.textContent = 'Đang xuất PNG...';
-      const canvas = await html2canvas(document.getElementById('poster'), {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: null
-      });
-      const link = document.createElement('a');
-      link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      status.textContent = 'Đã xuất PNG thành công.';
+      try {
+        const poster = document.getElementById('poster');
+        const canvas = await html2canvas(poster, {
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: null
+        });
+        const link = document.createElement('a');
+        link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        status.textContent = 'Đã xuất PNG thành công.';
+      } catch (err) {
+        status.textContent = `Lỗi xuất PNG: ${err && err.message ? err.message : 'không thể xuất ảnh'}.`;
+      }
     }
 
     function copyCaption() {
