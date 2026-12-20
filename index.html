@@ -218,21 +218,23 @@
     }
 
     .header-org .org-main {
-      font-size: 22px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
       letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
     .header-org .org-sub {
-      font-size: 27px;
+      font-size: 18.5px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
       letter-spacing: 0.2px;
       margin-top: 3px;
       line-height: 1.08;
+      white-space: nowrap;
     }
 
     .header-spacer { width: 162px; height: 1px; }
@@ -603,7 +605,7 @@
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Bản v18: Giữ dải nền thương hiệu, header 2 dòng cân đối, khung 2 ảnh dọc 3:4 và Giá đặt trước xanh đậm.</div>
+    <div class="status-bar" id="statusBar">Bản v18.4: Bỏ dòng hotline/website ở footer, giữ dải màu thương hiệu, gắn biểu trưng VietinBank SVG an toàn PNG.</div>
   </div>
 
   <div class="panel photo-controls-grid" id="photoPanel">
@@ -760,7 +762,15 @@
 
   <div id="poster" class="fmt-4x5 layout-standard">
     <div class="header-wrap">
-      <div class="logo-text" aria-label="VietinBank">VietinBank</div>
+      <div class="logo-text" aria-label="VietinBank" style="display:inline-flex;align-items:center;gap:6px;">
+        <span>VietinBank</span>
+        <svg width="26" height="26" viewBox="0 0 36 36" aria-hidden="true" style="flex:0 0 auto;">
+          <circle cx="18" cy="18" r="16" fill="#005993"/>
+          <path d="M5 23 A14 14 0 0 0 31 23 L22 23 L22 18 L14 18 L14 23 Z" fill="#d71249"/>
+          <rect x="13" y="11" width="10" height="8" rx="1.5" fill="#ffffff"/>
+          <rect x="16" y="14" width="4" height="5" fill="#005993"/>
+        </svg>
+      </div>
       <div class="header-org">
         <div class="org-main">Ngân hàng TMCP Công Thương Việt Nam</div>
         <div class="org-sub">VietinBank - Chi nhánh Bình Thuận</div>
@@ -860,7 +870,10 @@
       </div>
     </div>
 
-    <div class="standee-footer" aria-hidden="true"></div>
+    <div class="standee-footer" aria-hidden="true" style="height: 28px; display: flex; flex-direction: column;">
+      <div style="flex: 1; background: linear-gradient(90deg, #7ed3f7 0%, #c8ecfb 50%, #7ed3f7 100%); border-top: 1px solid #6b9ab8;"></div>
+      <div style="height: 16px; background: linear-gradient(90deg, #005993 0%, #0077b6 24%, #0096d6 45%, #7ed3f7 58%, #d71249 78%, #b91c1c 100%);"></div>
+    </div>
   </div>
 
   <script>
@@ -1124,9 +1137,7 @@
       const clean = raw.replace(/\r/g, '');
       const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^\n:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
       if (priceMatch) document.getElementById('inPrice').value = priceMatch[1].trim();
-      const depositMatch = clean.match(/(?:giá đặt trước|tiền đặt trước)[^
-:]*[:\-]?\s*([^
-]+)/i);
+      const depositMatch = clean.match(/(?:giá đặt trước|tiền đặt trước)[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (depositMatch) document.getElementById('inDepositPrice').value = depositMatch[1].trim();
       const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (deadlineMatch) document.getElementById('inDeadline').value = deadlineMatch[1].trim();
@@ -1215,9 +1226,22 @@
         `Hạn nộp hồ sơ: ${document.getElementById('outDeadline').textContent}`,
         `Liên hệ: ${document.getElementById('outContact').textContent}`
       ].join('\n');
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById('statusBar').textContent = 'Đã copy caption.';
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById('statusBar').textContent = 'Đã copy caption.';
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      function fallbackCopy(t) {
+        const ta = document.createElement('textarea');
+        ta.value = t;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); document.getElementById('statusBar').textContent = 'Đã copy caption.'; }
+        catch (e) { document.getElementById('statusBar').textContent = 'Không tự copy được, hãy sao chép thủ công.'; }
+        ta.remove();
+      }
     }
 
     document.getElementById('quickQrMaps').value = document.getElementById('inQrMaps').value;
