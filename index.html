@@ -36,7 +36,7 @@
 
     .toolbar {
       width: 100%;
-      max-width: 860px;
+      max-width: 920px;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid #334155;
@@ -85,7 +85,7 @@
 
     .panel {
       width: 100%;
-      max-width: 860px;
+      max-width: 920px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -96,6 +96,42 @@
 
     .panel.open { display: grid; }
     .editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .photo-controls-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .photo-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .photo-opts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .photo-opts select {
+      width: 100%;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
 
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
@@ -203,6 +239,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .poster-title {
@@ -212,7 +249,7 @@
       color: var(--navy);
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      margin: 2px 0 10px;
+      margin: 2px 0 8px;
       line-height: 1.15;
     }
 
@@ -221,7 +258,7 @@
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
-      margin: 9px 0 4px;
+      margin: 8px 0 4px;
     }
 
     .price-row {
@@ -320,16 +357,51 @@
       justify-content: center;
     }
 
+    /* Poster layout presets */
+    #poster.layout-hero .hero-banner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid var(--navy);
+      border-radius: 7px;
+      padding: 9px 14px;
+      margin-bottom: 6px;
+    }
+
+    #poster.layout-hero .price-row,
+    #poster.layout-hero .deadline-strip {
+      margin: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    #poster.layout-compact .info-grid-compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      align-items: start;
+    }
+
+    #poster.layout-standee .poster-body {
+      padding: 24px 30px 22px;
+      gap: 16px;
+    }
+
+    #poster.layout-standee .poster-title {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
     /* Image layouts for section 6 */
     .img-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-top: 6px;
-    }
-
-    .img-pair.layout-portrait {
-      grid-template-columns: 1fr 1fr;
+      align-items: start;
     }
 
     .img-pair.layout-mixed {
@@ -349,38 +421,33 @@
       position: relative;
     }
 
-    .img-pair.layout-portrait .img-frame {
-      height: 235px;
-    }
+    /* Per-photo frame shapes */
+    .img-frame.shape-landscape { aspect-ratio: 4 / 3; height: auto; }
+    .img-frame.shape-portrait { aspect-ratio: 3 / 4; height: auto; max-height: 250px; }
+    .img-frame.shape-square { aspect-ratio: 1 / 1; height: auto; max-height: 220px; }
 
-    .img-pair.layout-mixed .img-frame {
-      height: 205px;
-    }
-
-    #poster.fmt-1x1 .img-frame {
-      height: 132px;
-    }
-
-    #poster.fmt-1x1 .img-pair.layout-portrait .img-frame {
-      height: 156px;
-    }
+    #poster.fmt-1x1 .img-frame.shape-portrait { max-height: 175px; }
+    #poster.fmt-1x1 .img-frame.shape-square { max-height: 160px; }
+    #poster.fmt-1x1 .img-frame:not([class*="shape-"]) { height: 132px; }
 
     .img-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: none;
     }
+
+    .img-frame.pos-top img { object-position: center top; }
+    .img-frame.pos-center img { object-position: center center; }
+    .img-frame.pos-bottom img { object-position: center bottom; }
 
     .img-frame.fit-contain img {
       object-fit: contain;
       background: #f1f5f9;
     }
 
-    .img-frame.filled {
-      border-style: solid;
-    }
-
+    .img-frame.filled { border-style: solid; }
     .img-frame.filled img { display: block; }
     .img-frame.filled .slot-label { display: none; }
 
@@ -398,7 +465,6 @@
       margin-top: 4px;
     }
 
-    /* Brand footer band reduced by half (42px), plain without text */
     .standee-footer {
       width: 100%;
       height: 42px;
@@ -415,6 +481,7 @@
       <input type="file" id="docFileInput" accept=".txt,.md,.csv,.json,.html,.pdf,.docx" onchange="handleNoticeFile(this)" />
       <button type="button" class="secondary" onclick="togglePanel('textPanel')">Dán văn bản</button>
       <button type="button" onclick="togglePanel('editorPanel')">Sửa nội dung</button>
+      <button type="button" class="secondary" onclick="togglePanel('photoPanel')">Khung & tâm cắt ảnh</button>
       <label class="btn-file" for="photo1Input">Ảnh 1</label>
       <input type="file" id="photo1Input" accept="image/*" onchange="loadPhoto(this, 'frame1', 'photo1')" />
       <label class="btn-file" for="photo2Input">Ảnh 2</label>
@@ -422,22 +489,82 @@
       <button type="button" class="secondary" onclick="clearPhotos()">Để trống 2 ô ảnh</button>
     </div>
     <div class="toolbar-group">
+      <select id="posterLayout" onchange="applyPosterLayout()">
+        <option value="standard" selected>Bố cục: Chuẩn 6 mục</option>
+        <option value="hero">Bố cục: Nổi bật giá & hạn</option>
+        <option value="compact">Bố cục: 2 cột gọn</option>
+        <option value="standee">Bố cục: Standee / In ấn</option>
+      </select>
       <select id="exportFormat" onchange="applyFormat()">
         <option value="4x5" selected>Zalo/FB 4:5</option>
         <option value="1x1">Zalo/FB 1:1</option>
         <option value="a4">Standee / A4</option>
       </select>
       <select id="photoLayoutMode" onchange="applyPhotoLayout()">
-        <option value="auto" selected>Ảnh: Tự động</option>
-        <option value="landscape">Ảnh: 2 ngang</option>
-        <option value="portrait">Ảnh: 2 dọc</option>
-        <option value="mixed">Ảnh: Lệch (ngang+dọc)</option>
+        <option value="auto" selected>Cặp ảnh: Tự động</option>
+        <option value="landscape">Cặp ảnh: 2 ngang</option>
+        <option value="portrait">Cặp ảnh: 2 dọc</option>
+        <option value="mixed">Cặp ảnh: Lệch (ngang+dọc)</option>
       </select>
-      <button type="button" class="secondary" id="fitToggleBtn" onclick="toggleFitMode()">Khung: Phủ</button>
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Bản v10: giữ 2 mã QR + 2 ô ảnh ở mọi định dạng, chân trang 42px trơn, bố cục ảnh ngang/dọc & gợi ý câu chữ.</div>
+    <div class="status-bar" id="statusBar">Bản v12: 4 bố cục poster, bộ chọn kiểu khung + khớp/phủ + tâm cắt + xoay ảnh riêng cho từng ảnh, chân trang 42px trơn.</div>
+  </div>
+
+  <div class="panel photo-controls-grid" id="photoPanel">
+    <div class="photo-card">
+      <div class="photo-card-title">Ảnh 1 — Kiểu khung, khớp/phủ & tâm cắt</div>
+      <div class="photo-opts">
+        <select id="shape1" onchange="applyPhotoStyles()">
+          <option value="auto" selected>Khung: Tự động</option>
+          <option value="landscape">Ngang 4:3</option>
+          <option value="portrait">Dọc 3:4</option>
+          <option value="square">Vuông 1:1</option>
+        </select>
+        <select id="fit1" onchange="applyPhotoStyles()">
+          <option value="cover" selected>Phủ khung</option>
+          <option value="contain">Khớp khung</option>
+        </select>
+        <select id="pos1" onchange="applyPhotoStyles()">
+          <option value="center" selected>Tâm: Giữa</option>
+          <option value="top">Tâm: Trên</option>
+          <option value="bottom">Tâm: Dưới</option>
+        </select>
+        <select id="rot1" onchange="applyPhotoStyles()">
+          <option value="0" selected>Xoay: 0°</option>
+          <option value="90">Xoay: 90°</option>
+          <option value="180">Xoay: 180°</option>
+          <option value="270">Xoay: 270°</option>
+        </select>
+      </div>
+    </div>
+    <div class="photo-card">
+      <div class="photo-card-title">Ảnh 2 — Kiểu khung, khớp/phủ & tâm cắt</div>
+      <div class="photo-opts">
+        <select id="shape2" onchange="applyPhotoStyles()">
+          <option value="auto" selected>Khung: Tự động</option>
+          <option value="landscape">Ngang 4:3</option>
+          <option value="portrait">Dọc 3:4</option>
+          <option value="square">Vuông 1:1</option>
+        </select>
+        <select id="fit2" onchange="applyPhotoStyles()">
+          <option value="cover" selected>Phủ khung</option>
+          <option value="contain">Khớp khung</option>
+        </select>
+        <select id="pos2" onchange="applyPhotoStyles()">
+          <option value="center" selected>Tâm: Giữa</option>
+          <option value="top">Tâm: Trên</option>
+          <option value="bottom">Tâm: Dưới</option>
+        </select>
+        <select id="rot2" onchange="applyPhotoStyles()">
+          <option value="0" selected>Xoay: 0°</option>
+          <option value="90">Xoay: 90°</option>
+          <option value="180">Xoay: 180°</option>
+          <option value="270">Xoay: 270°</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <div class="panel open" id="qrQuickBar" style="grid-template-columns: 1fr 1fr auto; align-items: end; background: #eef6ff; border-color: #7dd3fc;">
@@ -533,7 +660,7 @@
     </div>
   </div>
 
-  <div id="poster" class="fmt-4x5">
+  <div id="poster" class="fmt-4x5 layout-standard">
     <div class="header-wrap">
       <div class="logo-text" aria-label="VietinBank">VietinBank</div>
       <div class="header-org">
@@ -547,10 +674,16 @@
       <div>
         <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
 
-        <div class="sec-hd">1. Thông tin chung và giá khởi điểm</div>
-        <div class="price-row">
-          Giá khởi điểm: <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+        <div class="hero-banner" id="heroBanner">
+          <div class="price-row">
+            Giá khởi điểm: <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+          </div>
+          <div class="deadline-strip">
+            THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
+          </div>
         </div>
+
+        <div class="sec-hd">1. Thông tin chung tài sản</div>
         <table class="asset-table">
           <tr>
             <td style="width: 22%;"><strong>Thửa đất</strong></td>
@@ -570,20 +703,21 @@
           </tr>
         </table>
 
-        <div class="sec-hd">2. Địa chỉ tài sản</div>
-        <div class="text-block"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
+        <div class="info-grid-compact">
+          <div>
+            <div class="sec-hd">2. Địa chỉ tài sản</div>
+            <div class="text-block"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
 
-        <div class="sec-hd">3. Công trình sở hữu trên đất</div>
-        <div class="text-block" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
-
-        <div class="sec-hd">4. Điểm nổi bật và tiềm năng</div>
-        <div class="two-col" id="outHighlights">
-          <div>- Khu vực Đức Linh - Tánh Linh cũ, kết nối giao thông thuận tiện</div>
-          <div>- Quỹ đất rộng, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp</div>
-        </div>
-
-        <div class="deadline-strip">
-          THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
+            <div class="sec-hd">3. Công trình sở hữu trên đất</div>
+            <div class="text-block" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
+          </div>
+          <div>
+            <div class="sec-hd">4. Điểm nổi bật và tiềm năng</div>
+            <div class="two-col" id="outHighlights">
+              <div>- Khu vực Đức Linh - Tánh Linh cũ, kết nối giao thông thuận tiện</div>
+              <div>- Quỹ đất rộng, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp</div>
+            </div>
+          </div>
         </div>
 
         <div class="sec-hd">5. Thông tin liên hệ và tra cứu pháp lý</div>
@@ -635,12 +769,11 @@
       photo1: { ratio: null },
       photo2: { ratio: null }
     };
-    let fitContainMode = false;
 
     function togglePanel(id) {
       const el = document.getElementById(id);
       const isOpen = el.classList.contains('open');
-      ['textPanel', 'editorPanel'].forEach(p => document.getElementById(p).classList.remove('open'));
+      ['textPanel', 'editorPanel', 'photoPanel'].forEach(p => document.getElementById(p).classList.remove('open'));
       if (!isOpen) el.classList.add('open');
     }
 
@@ -669,9 +802,7 @@
     function normalizePriceAndDeadline() {
       const priceEl = document.getElementById('inPrice');
       const digits = priceEl.value.replace(/\D/g, '');
-      if (digits) {
-        priceEl.value = `${Number(digits).toLocaleString('vi-VN')} đồng`;
-      }
+      if (digits) priceEl.value = `${Number(digits).toLocaleString('vi-VN')} đồng`;
       const dlEl = document.getElementById('inDeadline');
       dlEl.value = dlEl.value.trim().replace(/\s+/g, ' ');
       syncPoster();
@@ -699,6 +830,14 @@
       document.getElementById('suggestPreview').textContent = buildHighlightSuggestion();
     }
 
+    function applyPosterLayout() {
+      const layout = document.getElementById('posterLayout').value;
+      const poster = document.getElementById('poster');
+      poster.classList.remove('layout-standard', 'layout-hero', 'layout-compact', 'layout-standee');
+      poster.classList.add(`layout-${layout}`);
+      document.getElementById('statusBar').textContent = `Đã đổi bố cục poster sang: ${layout}.`;
+    }
+
     function applyFormat() {
       const fmt = document.getElementById('exportFormat').value;
       const poster = document.getElementById('poster');
@@ -706,39 +845,56 @@
       if (fmt === '4x5') poster.classList.add('fmt-4x5');
       if (fmt === '1x1') poster.classList.add('fmt-1x1');
       if (fmt === 'a4') poster.classList.add('fmt-a4');
-      document.getElementById('statusBar').textContent = `Đã đổi khung xuất sang ${fmt.toUpperCase()} (giữ nguyên 2 mã QR + 2 ô ảnh).`;
+      document.getElementById('statusBar').textContent = `Đã đổi khung xuất sang ${fmt.toUpperCase()}.`;
     }
 
-    function applyPhotoLayout() {
-      const mode = document.getElementById('photoLayoutMode').value;
-      const pair = document.getElementById('imgPair');
-      pair.classList.remove('layout-portrait', 'layout-mixed');
+    function inferShape(ratio) {
+      if (!ratio) return 'landscape';
+      if (ratio < 0.85) return 'portrait';
+      if (ratio > 1.2) return 'landscape';
+      return 'square';
+    }
 
+    function applyPhotoStyles() {
+      const pair = document.getElementById('imgPair');
+      const mode = document.getElementById('photoLayoutMode').value;
+
+      const s1Sel = document.getElementById('shape1').value;
+      const s2Sel = document.getElementById('shape2').value;
+      const shape1 = s1Sel === 'auto' ? inferShape(photoMeta.photo1.ratio) : s1Sel;
+      const shape2 = s2Sel === 'auto' ? inferShape(photoMeta.photo2.ratio) : s2Sel;
+
+      const f1 = document.getElementById('frame1');
+      const f2 = document.getElementById('frame2');
+      [f1, f2].forEach(f => f.classList.remove('shape-landscape', 'shape-portrait', 'shape-square', 'fit-contain', 'pos-top', 'pos-center', 'pos-bottom'));
+
+      f1.classList.add(`shape-${shape1}`);
+      f2.classList.add(`shape-${shape2}`);
+
+      if (document.getElementById('fit1').value === 'contain') f1.classList.add('fit-contain');
+      if (document.getElementById('fit2').value === 'contain') f2.classList.add('fit-contain');
+
+      f1.classList.add(`pos-${document.getElementById('pos1').value}`);
+      f2.classList.add(`pos-${document.getElementById('pos2').value}`);
+      const r1 = Number(document.getElementById('rot1')?.value || 0);
+      const r2 = Number(document.getElementById('rot2')?.value || 0);
+      const img1 = document.getElementById('photo1');
+      const img2 = document.getElementById('photo2');
+      if (img1) img1.style.transform = r1 ? `rotate(${r1}deg) scale(${r1 % 180 ? 1.25 : 1})` : '';
+      if (img2) img2.style.transform = r2 ? `rotate(${r2}deg) scale(${r2 % 180 ? 1.25 : 1})` : '';
+
+      pair.classList.remove('layout-mixed');
       let resolved = mode;
       if (mode === 'auto') {
-        const r1 = photoMeta.photo1.ratio;
-        const r2 = photoMeta.photo2.ratio;
-        if (r1 && r2) {
-          const isP1 = r1 < 0.92;
-          const isP2 = r2 < 0.92;
-          if (isP1 && isP2) resolved = 'portrait';
-          else if (isP1 !== isP2) resolved = 'mixed';
-          else resolved = 'landscape';
-        } else {
-          resolved = 'landscape';
-        }
+        const isP1 = shape1 === 'portrait';
+        const isP2 = shape2 === 'portrait';
+        if (isP1 !== isP2) resolved = 'mixed';
       }
-
-      if (resolved === 'portrait') pair.classList.add('layout-portrait');
       if (resolved === 'mixed') pair.classList.add('layout-mixed');
     }
 
-    function toggleFitMode() {
-      fitContainMode = !fitContainMode;
-      ['frame1', 'frame2'].forEach(id => {
-        document.getElementById(id).classList.toggle('fit-contain', fitContainMode);
-      });
-      document.getElementById('fitToggleBtn').textContent = fitContainMode ? 'Khung: Khớp' : 'Khung: Phủ';
+    function applyPhotoLayout() {
+      applyPhotoStyles();
     }
 
     function syncQrFromQuick(kind) {
@@ -858,11 +1014,11 @@
         const frame = document.getElementById(frameId);
         img.onload = () => {
           photoMeta[imgId].ratio = img.naturalHeight ? (img.naturalWidth / img.naturalHeight) : null;
-          applyPhotoLayout();
+          applyPhotoStyles();
         };
         img.src = e.target.result;
         frame.classList.add('filled');
-        document.getElementById('statusBar').textContent = `Đã nạp ${file.name} và tự cập nhật bố cục ảnh.`;
+        document.getElementById('statusBar').textContent = `Đã nạp ${file.name} và tự cập nhật khung ảnh.`;
       };
       reader.readAsDataURL(file);
     }
@@ -874,7 +1030,7 @@
         photoMeta[id].ratio = null;
       });
       ['photo1Input', 'photo2Input'].forEach(id => { document.getElementById(id).value = ''; });
-      applyPhotoLayout();
+      applyPhotoStyles();
       document.getElementById('statusBar').textContent = 'Đã để trống 2 ô ảnh.';
     }
 
@@ -929,6 +1085,7 @@
     document.getElementById('quickQrMaps').value = document.getElementById('inQrMaps').value;
     document.getElementById('quickQrCert').value = document.getElementById('inQrDrive').value;
     syncPoster();
+    applyPhotoStyles();
     renderQRs();
   </script>
 </body>
