@@ -121,14 +121,14 @@
       position: relative;
     }
 
-    .header-wrap {
+        .header-wrap {
       background: linear-gradient(90deg, #b8e4f9 0%, #d4effc 50%, #9fd8f5 100%);
       border-bottom: 3px solid var(--red);
       padding: 12px 24px 10px;
       display: grid;
-      grid-template-columns: 210px 1fr 210px;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .logo-box {
@@ -136,19 +136,30 @@
       padding: 0;
       border: none;
       display: inline-flex;
-      align-items: center;
+      align-items: baseline;
+      gap: 2px;
       justify-self: start;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
-    .logo-box img {
-      height: 52px;
-      width: auto;
-      max-width: 210px;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: multiply;
-      filter: contrast(1.05) saturate(1.04);
+    .logo-text {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      font-style: normal;
+      letter-spacing: -1.1px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      transform: translateY(-2px);
     }
 
     .header-org {
@@ -157,29 +168,36 @@
     }
 
     .header-org .org-main {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .header-org .org-sub {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .header-spacer {
+      width: 120px;
       height: 1px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .header-wrap {
         grid-template-columns: auto 1fr;
       }
       .header-org {
         text-align: left;
+      }
+      .header-org .org-main,
+      .header-org .org-sub {
+        white-space: normal;
       }
       .header-spacer {
         display: none;
@@ -371,14 +389,12 @@
       <label class="btn-file" for="photo2Input">Ảnh 2</label>
       <input type="file" id="photo2Input" accept="image/*" onchange="loadPhoto(this, 'frame2', 'photo2')" />
       <button type="button" class="secondary" onclick="clearPhotos()">Để trống 2 ô ảnh</button>
-      <label class="btn-file" for="logoInput">Đổi logo</label>
-      <input type="file" id="logoInput" accept="image/*" onchange="loadLogo(this)" />
     </div>
     <div class="toolbar-group">
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Đã dùng logo PNG hòa nền (multiply), căn giữa dải tên đơn vị và thêm nút Đổi logo.</div>
+    <div class="status-bar" id="statusBar">Đã đổi chữ VietinBank sang đứng thẳng (font-style: normal), giữ tiêu đề 2 dòng cân đối.</div>
   </div>
 
   <div class="panel open" id="qrQuickBar" style="grid-template-columns: 1fr 1fr auto; align-items: end; background: #eef6ff; border-color: #7dd3fc;">
@@ -467,9 +483,9 @@
   </div>
 
   <div id="poster">
-    <div class="header-wrap">
+        <div class="header-wrap">
       <div class="logo-box" aria-label="VietinBank">
-        <img id="brandLogo" src="logo-vietinbank-insacmau.png" alt="VietinBank" crossorigin="anonymous" />
+        <span class="logo-text">VietinBank</span><span class="logo-dot" aria-hidden="true"></span>
       </div>
       <div class="header-org">
         <div class="org-main">Ngân hàng TMCP Công Thương Việt Nam</div>
@@ -663,7 +679,8 @@
 
     function parseNoticeText(raw) {
       if (!raw || !raw.trim()) return;
-      const clean = raw.replace(//g, '');
+      const clean = raw.replace(/
+/g, '');
 
       const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^
 :]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
