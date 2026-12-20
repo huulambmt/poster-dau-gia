@@ -194,16 +194,16 @@
     .header-wrap {
       background: linear-gradient(90deg, #b8e4f9 0%, #d4effc 50%, #9fd8f5 100%);
       border-bottom: 3px solid var(--red);
-      padding: 12px 24px 10px;
+      padding: 14px 22px 12px;
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: 162px 1fr 162px;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
     }
 
     .logo-text {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 32px;
+      font-size: 31px;
       font-weight: 900;
       font-style: normal;
       letter-spacing: -0.6px;
@@ -214,27 +214,28 @@
 
     .header-org {
       text-align: center;
-      line-height: 1.24;
+      line-height: 1.15;
     }
 
     .header-org .org-main {
-      font-size: 15.5px;
+      font-size: 23px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.3px;
     }
 
     .header-org .org-sub {
-      font-size: 18.5px;
+      font-size: 27px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 0.85px;
-      margin-top: 2px;
+      letter-spacing: 0.2px;
+      margin-top: 3px;
+      line-height: 1.08;
     }
 
-    .header-spacer { width: 112px; height: 1px; }
+    .header-spacer { width: 162px; height: 1px; }
 
     .poster-body {
       padding: 18px 28px 18px;
@@ -287,6 +288,18 @@
       color: var(--red);
       font-weight: 900;
       font-size: 19.5px;
+    }
+
+    .deposit-row {
+      font-size: 15.2px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .deposit-row .deposit-val {
+      color: var(--navy);
+      font-weight: 900;
     }
 
     table.asset-table {
@@ -479,6 +492,16 @@
       grid-template-columns: 1.35fr 0.65fr;
     }
 
+    .img-pair.layout-portrait .img-frame {
+      aspect-ratio: 3 / 4;
+      height: auto;
+      max-height: 410px;
+    }
+
+    #poster.fmt-1x1 .img-pair.layout-portrait .img-frame {
+      max-height: 275px;
+    }
+
     .img-frame {
       width: 100%;
       height: 248px;
@@ -494,10 +517,10 @@
 
     /* Per-photo frame shapes */
     .img-frame.shape-landscape { aspect-ratio: 16 / 9; height: auto; max-height: 235px; }
-    .img-frame.shape-portrait { aspect-ratio: 4 / 5; height: auto; max-height: 245px; }
+    .img-frame.shape-portrait { aspect-ratio: 3 / 4; height: auto; max-height: 400px; }
     .img-frame.shape-square { aspect-ratio: 1 / 1; height: auto; max-height: 230px; }
 
-    #poster.fmt-1x1 .img-frame.shape-portrait { max-height: 165px; }
+    #poster.fmt-1x1 .img-frame.shape-portrait { max-height: 190px; }
     #poster.fmt-1x1 .img-frame.shape-square { max-height: 155px; }
     #poster.fmt-1x1 .img-frame:not([class*="shape-"]) { height: 152px; }
 
@@ -580,7 +603,7 @@
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Bản v15: Tăng cỡ chữ toàn poster cân đối, mở rộng khung QR & ảnh mục 6 để lấp đầy khoảng trống sau mục 5.</div>
+    <div class="status-bar" id="statusBar">Bản v17.1: Header 2 dòng giữ nguyên, tối ưu chiều cao 2 ảnh dọc 3:4, Giá đặt trước màu xanh đậm.</div>
   </div>
 
   <div class="panel photo-controls-grid" id="photoPanel">
@@ -669,6 +692,10 @@
       <input id="inPrice" value="5.451.153.693 đồng" oninput="syncPoster()" />
     </div>
     <div class="field">
+      <label>Giá đặt trước (tiền đặt trước)</label>
+      <input id="inDepositPrice" value="Đang cập nhật theo thông báo" oninput="syncPoster()" />
+    </div>
+    <div class="field">
       <label>Hạn nộp hồ sơ</label>
       <input id="inDeadline" value="17h30 ngày 05/01/2027" oninput="syncPoster()" />
     </div>
@@ -746,8 +773,13 @@
         <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
 
         <div class="hero-banner" id="heroBanner">
-          <div class="price-row">
-            Giá khởi điểm: <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+          <div>
+            <div class="price-row">
+              Giá khởi điểm: <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+            </div>
+            <div class="deposit-row">
+              Giá đặt trước: <span class="deposit-val" id="outDepositPrice">Đang cập nhật theo thông báo</span>
+            </div>
           </div>
           <div class="deadline-strip">
             THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
@@ -905,6 +937,7 @@
 
     function syncPoster() {
       document.getElementById('outPrice').textContent = document.getElementById('inPrice').value.trim();
+      document.getElementById('outDepositPrice').textContent = document.getElementById('inDepositPrice').value.trim();
       document.getElementById('outDeadline').textContent = document.getElementById('inDeadline').value.trim();
       document.getElementById('outParcel').textContent = document.getElementById('inParcel').value.trim();
       document.getElementById('outSheet').textContent = document.getElementById('inSheet').value.trim();
@@ -983,14 +1016,16 @@
       if (img1) img1.style.transform = r1 ? `rotate(${r1}deg) scale(${r1 % 180 ? 1.25 : 1})` : '';
       if (img2) img2.style.transform = r2 ? `rotate(${r2}deg) scale(${r2 % 180 ? 1.25 : 1})` : '';
 
-      pair.classList.remove('layout-mixed');
+      pair.classList.remove('layout-mixed', 'layout-portrait');
       let resolved = mode;
       if (mode === 'auto') {
         const isP1 = shape1 === 'portrait';
         const isP2 = shape2 === 'portrait';
-        if (isP1 !== isP2) resolved = 'mixed';
+        if (isP1 && isP2) resolved = 'portrait';
+        else if (isP1 !== isP2) resolved = 'mixed';
       }
       if (resolved === 'mixed') pair.classList.add('layout-mixed');
+      if (resolved === 'portrait') pair.classList.add('layout-portrait');
     }
 
     function applyPhotoLayout() {
@@ -1089,6 +1124,10 @@
       const clean = raw.replace(/\r/g, '');
       const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^\n:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
       if (priceMatch) document.getElementById('inPrice').value = priceMatch[1].trim();
+      const depositMatch = clean.match(/(?:giá đặt trước|tiền đặt trước)[^
+:]*[:\-]?\s*([^
+]+)/i);
+      if (depositMatch) document.getElementById('inDepositPrice').value = depositMatch[1].trim();
       const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (deadlineMatch) document.getElementById('inDeadline').value = deadlineMatch[1].trim();
       const areaMatch = clean.match(/(?:tổng diện tích|diện tích)[^\n:]*[:\-]?\s*([0-9.,]+\s*m²?)/i);
@@ -1170,6 +1209,7 @@
       const text = [
         'THÔNG BÁO BÁN ĐẤU GIÁ TÀI SẢN - VIETINBANK CHI NHÁNH BÌNH THUẬN',
         `Giá khởi điểm: ${document.getElementById('outPrice').textContent}`,
+        `Giá đặt trước: ${document.getElementById('outDepositPrice').textContent}`,
         `Diện tích: ${document.getElementById('outArea').textContent}`,
         `Địa chỉ: ${document.getElementById('outAddress').textContent}`,
         `Hạn nộp hồ sơ: ${document.getElementById('outDeadline').textContent}`,
