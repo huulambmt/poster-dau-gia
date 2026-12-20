@@ -11,15 +11,13 @@
   <style>
     :root {
       --navy: #005596;
-      --blue: #005596;
-      --red: #d91c38;
+      --red: #d71249;
       --sky-top: #8fd3f4;
       --sky-mid: #cfeefa;
       --sky-bot: #e8f7fd;
       --footer-sky: #7ed3f7;
       --border: #6b9ab8;
       --text: #0b2540;
-      --alert-bg: #fff4f6;
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +36,7 @@
 
     .toolbar {
       width: 100%;
-      max-width: 794px;
+      max-width: 860px;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid #334155;
@@ -58,7 +56,7 @@
       align-items: center;
     }
 
-    button, .btn-file {
+    button, .btn-file, select {
       background: #0369a1;
       color: #fff;
       border: none;
@@ -72,6 +70,7 @@
       gap: 5px;
     }
 
+    select { background: #1e293b; border: 1px solid #475569; }
     button.secondary, .btn-file { background: #334155; }
     button.success { background: #0f766e; }
     button:hover, .btn-file:hover { filter: brightness(1.08); }
@@ -86,7 +85,7 @@
 
     .panel {
       width: 100%;
-      max-width: 794px;
+      max-width: 860px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -112,147 +111,148 @@
       color: #0f172a;
     }
 
+    .suggest-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .suggest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Poster formats */
     #poster {
       width: 794px;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bot) 82%, var(--footer-sky) 100%);
+      min-height: 1123px;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bot) 84%, var(--footer-sky) 100%);
       border: 1px solid #8bb8d4;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
       overflow: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #poster.fmt-4x5 {
+      width: 864px;
+      min-height: 1080px;
+    }
+
+    #poster.fmt-1x1 {
+      width: 900px;
+      min-height: 900px;
     }
 
     .header-wrap {
       background: linear-gradient(90deg, #b8e4f9 0%, #d4effc 50%, #9fd8f5 100%);
       border-bottom: 3px solid var(--red);
-      padding: 13px 24px 11px;
+      padding: 12px 24px 10px;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 16px;
     }
 
-    .logo-box {
-      background: transparent;
-      padding: 0;
-      border: none;
-      display: inline-flex;
-      align-items: baseline;
-      justify-self: start;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
     .logo-text {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 33px;
+      font-size: 32px;
       font-weight: 900;
       font-style: normal;
       letter-spacing: -0.6px;
       color: var(--navy);
       line-height: 1;
+      white-space: nowrap;
     }
 
     .header-org {
       text-align: center;
-      line-height: 1.28;
-      padding: 0 6px;
+      line-height: 1.24;
     }
 
     .header-org .org-main {
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 0.75px;
-      white-space: nowrap;
+      letter-spacing: 0.7px;
     }
 
     .header-org .org-sub {
-      font-size: 19.5px;
+      font-size: 18.5px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      white-space: nowrap;
+      letter-spacing: 0.85px;
       margin-top: 2px;
     }
 
-    .header-spacer {
-      width: 112px;
-      height: 1px;
-    }
-
-    @media (max-width: 720px) {
-      .header-wrap {
-        grid-template-columns: auto 1fr;
-      }
-      .header-org {
-        text-align: left;
-      }
-      .header-org .org-main,
-      .header-org .org-sub {
-        white-space: normal;
-        letter-spacing: 0.3px;
-      }
-      .header-spacer {
-        display: none;
-      }
-    }
+    .header-spacer { width: 112px; height: 1px; }
 
     .poster-body {
-      padding: 18px 26px 18px;
+      padding: 16px 26px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .poster-title {
       text-align: center;
-      font-size: 29px;
+      font-size: 28px;
       font-weight: 900;
       color: var(--navy);
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      margin: 2px 0 14px;
+      margin: 2px 0 10px;
+      line-height: 1.15;
     }
 
     .sec-hd {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--navy);
       text-transform: uppercase;
-      margin: 12px 0 6px;
+      margin: 9px 0 4px;
     }
 
     .price-row {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .price-row .price-val {
       color: var(--red);
       font-weight: 900;
-      font-size: 17px;
+      font-size: 16.5px;
     }
 
     table.asset-table {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255, 255, 255, 0.72);
-      font-size: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 13.5px;
     }
 
     table.asset-table td {
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 10px;
       vertical-align: top;
     }
 
     .text-block {
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 13.5px;
+      line-height: 1.4;
       white-space: pre-line;
       color: var(--text);
     }
@@ -260,20 +260,20 @@
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 22px;
-      font-size: 14px;
-      line-height: 1.42;
+      gap: 4px 20px;
+      font-size: 13.5px;
+      line-height: 1.38;
     }
 
     .deadline-strip {
-      margin-top: 10px;
-      background: var(--alert-bg);
-      border: 1.5px solid var(--red);
-      border-left: 5px solid var(--red);
-      padding: 7px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #881337;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
     }
 
     .contact-row {
@@ -285,8 +285,8 @@
     }
 
     .contact-box {
-      font-size: 14px;
-      line-height: 1.52;
+      font-size: 13.5px;
+      line-height: 1.48;
       white-space: pre-line;
     }
 
@@ -298,28 +298,29 @@
     }
 
     .qr-item {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
       border-radius: 5px;
       padding: 5px;
     }
 
     .qr-cap {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 3px;
     }
 
     .qr-holder {
-      width: 90px;
-      height: 90px;
+      width: 86px;
+      height: 86px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    /* Image layouts for section 6 */
     .img-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -327,11 +328,20 @@
       margin-top: 6px;
     }
 
+    .img-pair.layout-portrait {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .img-pair.layout-mixed {
+      grid-template-columns: 1.35fr 0.65fr;
+    }
+
     .img-frame {
       width: 100%;
       height: 176px;
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px dashed var(--border);
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -339,11 +349,36 @@
       position: relative;
     }
 
+    .img-pair.layout-portrait .img-frame {
+      height: 235px;
+    }
+
+    .img-pair.layout-mixed .img-frame {
+      height: 205px;
+    }
+
+    #poster.fmt-1x1 .img-frame {
+      height: 132px;
+    }
+
+    #poster.fmt-1x1 .img-pair.layout-portrait .img-frame {
+      height: 156px;
+    }
+
     .img-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: none;
+    }
+
+    .img-frame.fit-contain img {
+      object-fit: contain;
+      background: #f1f5f9;
+    }
+
+    .img-frame.filled {
+      border-style: solid;
     }
 
     .img-frame.filled img { display: block; }
@@ -357,17 +392,18 @@
 
     .img-cap {
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--navy);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
+    /* Brand footer band reduced by half (42px), plain without text */
     .standee-footer {
       width: 100%;
-      height: 84px;
-      background: linear-gradient(90deg, #00457c 0%, var(--navy) 45%, #006bb3 100%);
-      border-top: 3px solid var(--red);
+      height: 42px;
+      background: linear-gradient(90deg, #005993 0%, #0077b6 36%, #7ed3f7 60%, #d71249 100%);
+      border-top: 2px solid var(--navy);
     }
   </style>
 </head>
@@ -386,10 +422,22 @@
       <button type="button" class="secondary" onclick="clearPhotos()">Để trống 2 ô ảnh</button>
     </div>
     <div class="toolbar-group">
+      <select id="exportFormat" onchange="applyFormat()">
+        <option value="4x5" selected>Zalo/FB 4:5</option>
+        <option value="1x1">Zalo/FB 1:1</option>
+        <option value="a4">Standee / A4</option>
+      </select>
+      <select id="photoLayoutMode" onchange="applyPhotoLayout()">
+        <option value="auto" selected>Ảnh: Tự động</option>
+        <option value="landscape">Ảnh: 2 ngang</option>
+        <option value="portrait">Ảnh: 2 dọc</option>
+        <option value="mixed">Ảnh: Lệch (ngang+dọc)</option>
+      </select>
+      <button type="button" class="secondary" id="fitToggleBtn" onclick="toggleFitMode()">Khung: Phủ</button>
       <button type="button" class="success" onclick="exportPNG()">Xuất PNG</button>
       <button type="button" class="secondary" onclick="copyCaption()">Copy caption</button>
     </div>
-    <div class="status-bar" id="statusBar">Bản v9: đã thêm fallback QR khi lỗi CDN, xử lý an toàn xuất PNG & kiểm tra lỗi chi tiết.</div>
+    <div class="status-bar" id="statusBar">Bản v10: giữ 2 mã QR + 2 ô ảnh ở mọi định dạng, chân trang 42px trơn, bố cục ảnh ngang/dọc & gợi ý câu chữ.</div>
   </div>
 
   <div class="panel open" id="qrQuickBar" style="grid-template-columns: 1fr 1fr auto; align-items: end; background: #eef6ff; border-color: #7dd3fc;">
@@ -475,13 +523,19 @@
       <label>Chú thích ảnh 2</label>
       <input id="inCap2" value="Hiện trạng khuôn viên tài sản" oninput="syncPoster()" />
     </div>
+    <div class="field full suggest-box">
+      <strong>Gợi ý câu chữ (bấm áp dụng, không tự ghi đè)</strong>
+      <div id="suggestPreview">- Đang cập nhật gợi ý theo diện tích và địa chỉ...</div>
+      <div class="suggest-actions">
+        <button type="button" class="secondary" onclick="applyHighlightSuggestion()">Áp dụng gợi ý điểm nổi bật</button>
+        <button type="button" class="secondary" onclick="normalizePriceAndDeadline()">Chuẩn hóa giá & hạn nộp</button>
+      </div>
+    </div>
   </div>
 
-  <div id="poster">
+  <div id="poster" class="fmt-4x5">
     <div class="header-wrap">
-      <div class="logo-box" aria-label="VietinBank">
-        <span class="logo-text">VietinBank</span>
-      </div>
+      <div class="logo-text" aria-label="VietinBank">VietinBank</div>
       <div class="header-org">
         <div class="org-main">Ngân hàng TMCP Công Thương Việt Nam</div>
         <div class="org-sub">VietinBank - Chi nhánh Bình Thuận</div>
@@ -490,77 +544,81 @@
     </div>
 
     <div class="poster-body">
-      <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
+      <div>
+        <h1 class="poster-title">Thông báo bán đấu giá tài sản</h1>
 
-      <div class="sec-hd">1. Thông tin chung và giá khởi điểm</div>
-      <div class="price-row">
-        VietinBank Bình Thuận: Giá khởi điểm <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
-      </div>
-      <table class="asset-table">
-        <tr>
-          <td style="width: 22%;"><strong>Thửa đất</strong></td>
-          <td style="width: 26%;" id="outParcel">Cập nhật theo GCN</td>
-          <td rowspan="3" style="width: 52%;">
-            <strong>Phân loại đất chi tiết:</strong>
-            <div id="outLand" style="margin-top: 4px;">Theo Giấy chứng nhận quyền sử dụng đất</div>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Tờ bản đồ</strong></td>
-          <td id="outSheet">Cập nhật theo GCN</td>
-        </tr>
-        <tr>
-          <td><strong>Tổng diện tích</strong></td>
-          <td id="outArea">18.272,8 m²</td>
-        </tr>
-      </table>
+        <div class="sec-hd">1. Thông tin chung và giá khởi điểm</div>
+        <div class="price-row">
+          Giá khởi điểm: <span class="price-val" id="outPrice">5.451.153.693 đồng</span>
+        </div>
+        <table class="asset-table">
+          <tr>
+            <td style="width: 22%;"><strong>Thửa đất</strong></td>
+            <td style="width: 26%;" id="outParcel">Cập nhật theo GCN</td>
+            <td rowspan="3" style="width: 52%;">
+              <strong>Phân loại đất chi tiết:</strong>
+              <div id="outLand" style="margin-top: 4px;">Theo Giấy chứng nhận quyền sử dụng đất</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Tờ bản đồ</strong></td>
+            <td id="outSheet">Cập nhật theo GCN</td>
+          </tr>
+          <tr>
+            <td><strong>Tổng diện tích</strong></td>
+            <td id="outArea">18.272,8 m²</td>
+          </tr>
+        </table>
 
-      <div class="sec-hd">2. Địa chỉ tài sản</div>
-      <div class="text-block"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
+        <div class="sec-hd">2. Địa chỉ tài sản</div>
+        <div class="text-block"><strong>Địa chỉ:</strong> <span id="outAddress">Thôn Đồng Tân, xã Trà Tân, tỉnh Lâm Đồng (cũ: thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận)</span></div>
 
-      <div class="sec-hd">3. Công trình sở hữu trên đất</div>
-      <div class="text-block" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
+        <div class="sec-hd">3. Công trình sở hữu trên đất</div>
+        <div class="text-block" id="outAssets">- Tài sản gắn liền với đất theo hồ sơ đấu giá hiện hành.</div>
 
-      <div class="sec-hd">4. Điểm nổi bật và tiềm năng</div>
-      <div class="two-col" id="outHighlights">
-        <div>- Khu vực Đức Linh - Tánh Linh cũ, kết nối giao thông thuận tiện</div>
-        <div>- Quỹ đất rộng, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp</div>
-      </div>
+        <div class="sec-hd">4. Điểm nổi bật và tiềm năng</div>
+        <div class="two-col" id="outHighlights">
+          <div>- Khu vực Đức Linh - Tánh Linh cũ, kết nối giao thông thuận tiện</div>
+          <div>- Quỹ đất rộng, phù hợp đầu tư dài hạn hoặc sản xuất nông nghiệp</div>
+        </div>
 
-      <div class="deadline-strip">
-        THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
-      </div>
+        <div class="deadline-strip">
+          THỜI HẠN NỘP HỒ SƠ: <span id="outDeadline">17h30 ngày 05/01/2027</span>
+        </div>
 
-      <div class="sec-hd">5. Thông tin liên hệ và tra cứu pháp lý</div>
-      <div class="contact-row">
-        <div class="contact-box" id="outContact">- Mr Lâm (Nguyễn Hữu Lâm) - VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</div>
-        <div class="qr-pair">
-          <div class="qr-item">
-            <div class="qr-cap">Quét mã QR xem vị trí</div>
-            <div class="qr-holder" id="qrMaps"></div>
-          </div>
-          <div class="qr-item">
-            <div class="qr-cap">Quét mã QR xem GCN tài sản</div>
-            <div class="qr-holder" id="qrDrive"></div>
+        <div class="sec-hd">5. Thông tin liên hệ và tra cứu pháp lý</div>
+        <div class="contact-row">
+          <div class="contact-box" id="outContact">- Mr Lâm (Nguyễn Hữu Lâm) - VietinBank Chi nhánh Bình Thuận: 09xxxxxxxx</div>
+          <div class="qr-pair">
+            <div class="qr-item">
+              <div class="qr-cap">Quét mã QR xem vị trí</div>
+              <div class="qr-holder" id="qrMaps"></div>
+            </div>
+            <div class="qr-item">
+              <div class="qr-cap">Quét mã QR xem GCN tài sản</div>
+              <div class="qr-holder" id="qrDrive"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="sec-hd">6. Hình ảnh tài sản thực tế</div>
-      <div class="img-pair">
-        <div>
-          <div class="img-frame" id="frame1">
-            <span class="slot-label">Ô trống ảnh 1</span>
-            <img id="photo1" alt="Ảnh hiện trạng 1" />
+      <div>
+        <div class="sec-hd">6. Hình ảnh tài sản thực tế</div>
+        <div class="img-pair" id="imgPair">
+          <div>
+            <div class="img-frame" id="frame1">
+              <span class="slot-label">Ô trống ảnh 1</span>
+              <img id="photo1" alt="Ảnh hiện trạng 1" />
+            </div>
+            <div class="img-cap" id="outCap1">Đường đi vào tài sản</div>
           </div>
-          <div class="img-cap" id="outCap1">Đường đi vào tài sản</div>
-        </div>
-        <div>
-          <div class="img-frame" id="frame2">
-            <span class="slot-label">Ô trống ảnh 2</span>
-            <img id="photo2" alt="Ảnh hiện trạng 2" />
+          <div>
+            <div class="img-frame" id="frame2">
+              <span class="slot-label">Ô trống ảnh 2</span>
+              <img id="photo2" alt="Ảnh hiện trạng 2" />
+            </div>
+            <div class="img-cap" id="outCap2">Hiện trạng khuôn viên tài sản</div>
           </div>
-          <div class="img-cap" id="outCap2">Hiện trạng khuôn viên tài sản</div>
         </div>
       </div>
     </div>
@@ -573,6 +631,12 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     }
 
+    const photoMeta = {
+      photo1: { ratio: null },
+      photo2: { ratio: null }
+    };
+    let fitContainMode = false;
+
     function togglePanel(id) {
       const el = document.getElementById(id);
       const isOpen = el.classList.contains('open');
@@ -582,6 +646,36 @@
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function buildHighlightSuggestion() {
+      const area = document.getElementById('inArea').value.trim();
+      const addr = document.getElementById('inAddress').value.trim();
+      const region = addr.includes('Đức Linh') || addr.includes('Trà Tân') || addr.includes('Lâm Đồng')
+        ? 'Khu vực Trà Tân - Đức Linh - Lâm Đồng, kết nối liên vùng thuận tiện'
+        : 'Khu vực có hạ tầng kết nối thuận tiện, dễ tiếp cận';
+      const scale = area.includes('18.') || area.includes('m²')
+        ? `Quỹ đất ${area}, phù hợp đầu tư dài hạn hoặc khai thác theo quy hoạch`
+        : 'Quỹ đất rõ ràng, thuận tiện đánh giá phương án khai thác';
+      return `- ${region}\n- ${scale}\n- Hồ sơ pháp lý minh bạch, hỗ trợ tra cứu trực tiếp qua mã QR`;
+    }
+
+    function applyHighlightSuggestion() {
+      document.getElementById('inHighlights').value = buildHighlightSuggestion();
+      syncPoster();
+      document.getElementById('statusBar').textContent = 'Đã áp dụng gợi ý điểm nổi bật.';
+    }
+
+    function normalizePriceAndDeadline() {
+      const priceEl = document.getElementById('inPrice');
+      const digits = priceEl.value.replace(/\D/g, '');
+      if (digits) {
+        priceEl.value = `${Number(digits).toLocaleString('vi-VN')} đồng`;
+      }
+      const dlEl = document.getElementById('inDeadline');
+      dlEl.value = dlEl.value.trim().replace(/\s+/g, ' ');
+      syncPoster();
+      document.getElementById('statusBar').textContent = 'Đã chuẩn hóa định dạng giá khởi điểm và hạn nộp hồ sơ.';
     }
 
     function syncPoster() {
@@ -602,6 +696,49 @@
         .map(s => s.trim())
         .filter(Boolean);
       document.getElementById('outHighlights').innerHTML = lines.map(l => `<div>${escapeHtml(l)}</div>`).join('');
+      document.getElementById('suggestPreview').textContent = buildHighlightSuggestion();
+    }
+
+    function applyFormat() {
+      const fmt = document.getElementById('exportFormat').value;
+      const poster = document.getElementById('poster');
+      poster.classList.remove('fmt-4x5', 'fmt-1x1', 'fmt-a4');
+      if (fmt === '4x5') poster.classList.add('fmt-4x5');
+      if (fmt === '1x1') poster.classList.add('fmt-1x1');
+      if (fmt === 'a4') poster.classList.add('fmt-a4');
+      document.getElementById('statusBar').textContent = `Đã đổi khung xuất sang ${fmt.toUpperCase()} (giữ nguyên 2 mã QR + 2 ô ảnh).`;
+    }
+
+    function applyPhotoLayout() {
+      const mode = document.getElementById('photoLayoutMode').value;
+      const pair = document.getElementById('imgPair');
+      pair.classList.remove('layout-portrait', 'layout-mixed');
+
+      let resolved = mode;
+      if (mode === 'auto') {
+        const r1 = photoMeta.photo1.ratio;
+        const r2 = photoMeta.photo2.ratio;
+        if (r1 && r2) {
+          const isP1 = r1 < 0.92;
+          const isP2 = r2 < 0.92;
+          if (isP1 && isP2) resolved = 'portrait';
+          else if (isP1 !== isP2) resolved = 'mixed';
+          else resolved = 'landscape';
+        } else {
+          resolved = 'landscape';
+        }
+      }
+
+      if (resolved === 'portrait') pair.classList.add('layout-portrait');
+      if (resolved === 'mixed') pair.classList.add('layout-mixed');
+    }
+
+    function toggleFitMode() {
+      fitContainMode = !fitContainMode;
+      ['frame1', 'frame2'].forEach(id => {
+        document.getElementById(id).classList.toggle('fit-contain', fitContainMode);
+      });
+      document.getElementById('fitToggleBtn').textContent = fitContainMode ? 'Khung: Khớp' : 'Khung: Phủ';
     }
 
     function syncQrFromQuick(kind) {
@@ -616,7 +753,7 @@
     function applyQuickQRs() {
       syncQrFromQuick('maps');
       syncQrFromQuick('cert');
-      document.getElementById('statusBar').textContent = 'Đã cập nhật và xuất lại 2 mã QR (Vị trí tài sản & Giấy chứng nhận TS).';
+      document.getElementById('statusBar').textContent = 'Đã cập nhật 2 mã QR (Vị trí tài sản & Giấy chứng nhận TS).';
     }
 
     function drawSingleQR(holder, text) {
@@ -625,24 +762,23 @@
         try {
           new QRCode(holder, {
             text: text,
-            width: 88,
-            height: 88,
+            width: 84,
+            height: 84,
             correctLevel: QRCode.CorrectLevel ? QRCode.CorrectLevel.M : undefined
           });
           return;
         } catch (e) {
-          console.warn('QRCode lib error:', e);
+          console.warn('QRCode error:', e);
         }
       }
-      // Fallback: dùng dịch vụ tạo ảnh QR nếu thư viện qrcodejs bị chặn/lỗi
       const img = document.createElement('img');
       img.crossOrigin = 'anonymous';
       img.alt = 'QR';
-      img.style.width = '88px';
-      img.style.height = '88px';
+      img.style.width = '84px';
+      img.style.height = '84px';
       img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(text);
       img.onerror = () => {
-        holder.innerHTML = '<div style="font-size:9px;color:#b91c1c;padding:4px;">Lỗi tải QR<br>Kiểm tra mạng</div>';
+        holder.innerHTML = '<div style="font-size:9px;color:#b91c1c;">Lỗi tải QR</div>';
       };
       holder.appendChild(img);
     }
@@ -687,9 +823,9 @@
         }
         document.getElementById('rawNoticeText').value = text;
         parseNoticeText(text);
-        status.textContent = `Đã đọc và tách dữ liệu từ ${file.name}. Kiểm tra lại bằng nút "Sửa nội dung".`;
+        status.textContent = `Đã gợi ý dữ liệu từ ${file.name}. Kiểm tra lại trong bảng Sửa nội dung.`;
       } catch (err) {
-        status.textContent = `Không đọc được tự động ${file.name}. Hãy mở file copy văn bản vào nút "Dán văn bản".`;
+        status.textContent = `Không đọc được tự động ${file.name}. Hãy dán văn bản vào nút "Dán văn bản".`;
       }
       input.value = '';
     }
@@ -697,25 +833,18 @@
     function parseNoticeText(raw) {
       if (!raw || !raw.trim()) return;
       const clean = raw.replace(/\r/g, '');
-
       const priceMatch = clean.match(/(?:giá khởi điểm|giá bán)[^\n:]*[:\-]?\s*([0-9.,]+\s*(?:đồng|vnđ|vnd)?)/i);
       if (priceMatch) document.getElementById('inPrice').value = priceMatch[1].trim();
-
       const deadlineMatch = clean.match(/(?:hạn nộp hồ sơ|thời hạn nộp hồ sơ|nộp hồ sơ trước)[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (deadlineMatch) document.getElementById('inDeadline').value = deadlineMatch[1].trim();
-
       const areaMatch = clean.match(/(?:tổng diện tích|diện tích)[^\n:]*[:\-]?\s*([0-9.,]+\s*m²?)/i);
       if (areaMatch) document.getElementById('inArea').value = areaMatch[1].trim();
-
       const parcelMatch = clean.match(/thửa đất[^\n:]*[:\-]?\s*([^\n;|]+)/i);
       if (parcelMatch) document.getElementById('inParcel').value = parcelMatch[1].trim();
-
       const sheetMatch = clean.match(/tờ bản đồ[^\n:]*[:\-]?\s*([^\n;|]+)/i);
       if (sheetMatch) document.getElementById('inSheet').value = sheetMatch[1].trim();
-
-      const addrMatch = clean.match(/địa chỉ[^\n:]*[:\-]\s*([^\n]+)/i);
+      const addrMatch = clean.match(/địa chỉ[^\n:]*[:\-]?\s*([^\n]+)/i);
       if (addrMatch) document.getElementById('inAddress').value = addrMatch[1].trim();
-
       syncPoster();
       document.getElementById('editorPanel').classList.add('open');
     }
@@ -727,27 +856,36 @@
       reader.onload = e => {
         const img = document.getElementById(imgId);
         const frame = document.getElementById(frameId);
+        img.onload = () => {
+          photoMeta[imgId].ratio = img.naturalHeight ? (img.naturalWidth / img.naturalHeight) : null;
+          applyPhotoLayout();
+        };
         img.src = e.target.result;
         frame.classList.add('filled');
-        document.getElementById('statusBar').textContent = `Đã nạp ${file.name} vào ${frameId}.`;
+        document.getElementById('statusBar').textContent = `Đã nạp ${file.name} và tự cập nhật bố cục ảnh.`;
       };
       reader.readAsDataURL(file);
     }
 
     function clearPhotos() {
       ['frame1', 'frame2'].forEach(id => document.getElementById(id).classList.remove('filled'));
-      ['photo1', 'photo2'].forEach(id => { document.getElementById(id).src = ''; });
+      ['photo1', 'photo2'].forEach(id => {
+        document.getElementById(id).src = '';
+        photoMeta[id].ratio = null;
+      });
       ['photo1Input', 'photo2Input'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('statusBar').textContent = 'Đã để trống 2 ô ảnh để xuất poster sạch.';
+      applyPhotoLayout();
+      document.getElementById('statusBar').textContent = 'Đã để trống 2 ô ảnh.';
     }
 
     async function exportPNG() {
       const status = document.getElementById('statusBar');
       if (typeof html2canvas === 'undefined') {
-        status.textContent = 'Lỗi xuất PNG: thư viện html2canvas chưa tải được (kiểm tra mạng/CDN hoặc F5).';
+        status.textContent = 'Lỗi xuất PNG: thư viện html2canvas chưa tải được.';
         return;
       }
-      status.textContent = 'Đang xuất PNG...';
+      const fmt = document.getElementById('exportFormat').value;
+      status.textContent = `Đang xuất PNG (${fmt.toUpperCase()})...`;
       const poster = document.getElementById('poster');
       for (const sc of [2, 1]) {
         try {
@@ -758,20 +896,17 @@
             backgroundColor: '#cfeefa',
             logging: false
           });
-          const dataUrl = canvas.toDataURL('image/png');
           const link = document.createElement('a');
-          link.download = 'thong-bao-dau-gia-vietinbank-binh-thuan.png';
-          link.href = dataUrl;
+          link.download = `thong-bao-dau-gia-vietinbank-${fmt}.png`;
+          link.href = canvas.toDataURL('image/png');
           document.body.appendChild(link);
           link.click();
           link.remove();
-          status.textContent = `Đã xuất PNG thành công (scale ${sc}x).`;
+          status.textContent = `Đã xuất PNG ${fmt.toUpperCase()} (${sc}x).`;
           return;
         } catch (err) {
-          console.error('exportPNG scale', sc, err);
           if (sc === 1) {
-            const msg = (err && err.message) ? err.message : 'canvas bị chặn CORS hoặc lỗi bộ nhớ';
-            status.textContent = `Không xuất được PNG: ${msg}. Thử bấm "Để trống 2 ô ảnh" rồi xuất lại.`;
+            status.textContent = `Không xuất được PNG: ${err && err.message ? err.message : 'lỗi canvas'}.`;
           }
         }
       }
